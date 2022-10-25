@@ -1,0 +1,1 @@
+This is a *Markdown* page with a **MediaWiki** syntax link: [[Test1]]
