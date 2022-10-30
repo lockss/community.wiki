@@ -18,5 +18,5 @@ The easiest way to experiment with LOCKSS 2.0, both general operation and the RE
 * By default both REST and UI are configured to require basic authentication; use the username/password `lockss-u`/`lockss-p`.
 * Scenarios
 * * To run the cluster as a node in an existing LOCKSS network (PLN or GLN), add `-p <props-url>` to the `./start` command line.  (If the props are hosted on LOCKSS' prop server (`props.lockss.org`), this may be abbreviated `-p lockss:<pln-name>`).  This will load the PLN's plugins.
-* * To use the cluster to test new plugins, [[create a plugin project|Creating a Plugins Project]], package it and pass the jar name(s) to `./start` as explained in the runcluster [[README|https://github.com/lockss/laaws-dev-scripts/tree/develop/runcluster]].
+* * To use the cluster to test new plugins, [[Create a Plugins Project|Building LOCKSS Plugins]], package it and pass the jar name(s) to `./start` as explained in the runcluster [[README|https://github.com/lockss/laaws-dev-scripts/tree/develop/runcluster]].
 * * To experiment with [[Named AUs|Glossary]], bypassing the crawler and storing content directly into the repository, no plugins are needed.  See [[Using the REST APIs]].
