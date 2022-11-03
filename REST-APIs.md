@@ -1,6 +1,6 @@
 ### Paging
 
-Some of the API endpoints return collections of objects.  In many cases the size of the collection is effectively unbounded, so the result is broken up into a series of HTTP responses, each comprising a json array containing one slice of the result, and a PageInfo object which contains, among other things, a `continuationToken`.  The `continuationToken` may be used in a subsequent request to obtain the next page of data (along with the next `continuationToken`).
+Some of the API endpoints return collections of objects.  In many cases the size of the collection is effectively unbounded, so the result is broken up into a series of HTTP responses, each comprising a json array containing one slice of the result, and a `PageInfo` object which contains, among other things, a `continuationToken`.  The `continuationToken` may be used in a subsequent request to obtain the next page of data (along with the next `continuationToken`).  `PageInfo` also contains `nextLink`, a complete URL which may be used to GET the next page.
 
 In most cases the client may specify the maximum number of elements on a page, but the services also impose an upper bound on that maximum, so production clients must be prepased to receive partial results and request more.
 
