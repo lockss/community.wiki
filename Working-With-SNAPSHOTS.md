@@ -27,7 +27,7 @@ Either:
           <id>ossrh-snapshots</id>
           <name>Sonatype OSSRH Snapshots</name>
 	  
-	  <url>https://oss.sonatype.org/service/local/repositories/snapshots/content</url>
+	      <url>https://oss.sonatype.org/service/local/repositories/snapshots/content</url>
           <snapshots>
             <enabled>true</enabled>
             <updatePolicy>daily</updatePolicy>
@@ -43,7 +43,7 @@ Either:
           <id>ossrh-snapshots</id>
           <name>Sonatype OSSRH Snapshots</name>
 	  
-	  <url>https://oss.sonatype.org/service/local/repositories/snapshots/content</url>
+	      <url>https://oss.sonatype.org/service/local/repositories/snapshots/content</url>
           <snapshots>
             <enabled>true</enabled>
             <updatePolicy>daily</updatePolicy>
