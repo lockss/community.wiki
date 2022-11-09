@@ -8,6 +8,8 @@
 
 * `Artifact`s are the individual files (plus metadata) that the system stores, audits & repairs, and serves/replays.  They're named by a tuple: (`namespace`, `AUID`, `URI`, `version`).  The URI may be any string; the version is an integer.
 
+* `Payload` is the content stored in an artifact.  In a plain file artifact it's the file content.  In an HTTP response artifact it's the content not including the HTTP response headers.
+
 * `Namespace`s allow multiple LOCKSS networks, or multiple LOCKSS nodes, to share a single repository, keeping their content separate.  In a single node/single PLN environment the `namespace` argument to API calls may be omitted and will default to `lockss`.
 
 * `AuConfiguration` ...
