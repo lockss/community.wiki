@@ -2,8 +2,8 @@ Development snapshots of LOCKSS components and tools are created as
 new features mature or at other significant development milestones.  They
 have SNAPSHOT version numbers which change only when official releases
 are created, but they're typically updated many times between official
-releases, reusing the same version numbers.  They're stored in a
-[[Sonatype|https://central.sonatype.org/]] [[Maven repository|https://oss.sonatype.org/#nexus-search;quick~lockss]],
+releases, reusing the same version numbers.  They're stored in the
+[[Sonatype OSSRH|https://oss.sonatype.org/#nexus-search;quick~lockss]] Maven repository,
 which Maven doesn't know about by default.
 
 [[runcluster|LOCKSS 2.0 Sandbox - runcluster]] runs these versions by
