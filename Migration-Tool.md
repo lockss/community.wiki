@@ -5,7 +5,7 @@ machines.  The migrator is a new V1 component which talks to the V2 REST
 services to store content, configuration, and state information (such
 as agreement histories).  It is operated from the V1 Web UI.
 
-For this preview, the set of AUs to copy is determined by selecting
+For this preview (copying from 1.76.4 to 2.0.61-alpha6), the set of AUs to copy is determined by selecting
 either all AUs or just those belonging to a single plugin.  Migrating
 content takes significant time, and is highly dependent on content
 characteristics and environment (file size distribution, network
