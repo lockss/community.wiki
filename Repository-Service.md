@@ -28,7 +28,7 @@ The repository RESP API, and the Java client library we provide, accomodates arb
 
 The [[repository API doc|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html]] generated from the [[formal API specification|https://raw.githubusercontent.com/lockss/laaws-repository-service/develop/src/main/resources/swagger/swagger.yaml]] omits many details and descriptions that are needed to use the interface.  The descriptions below are intended to fill in the gaps.
 
-Endpoints that return lists/collections of objects (Namespaces, AUIDs, Artifacts) may return a page of data containing partial results, see [[REST---APIs]].
+Endpoints that return lists/collections of objects (Namespaces, AUIDs, Artifacts) may return a page of data containing partial results, see [[REST-APIs]].
 
 * [[POST /artifacts|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#createArtifact]] adds an artifact.  The request body is multipart/form-data containing the following 2 or 3 parts:
   * artifactProps - a map containing:
