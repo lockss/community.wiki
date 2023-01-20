@@ -33,7 +33,14 @@ build confidence.
 1. Start a LOCKSS V2 cluster, either by [[installing the production version of the system|https://docs.lockss.org/projects/manual/en/unstable/installing/index.html]],
 or by running the [[development sandbox|LOCKSS 2.0 Sandbox - runcluster]].
 
-2. In the V1 UI, select "Migrate V1 Content".
+2. Disable crawling in V2.  This isn't required, but will avoid one
+   class of spurious compare errors.
+
+   *   In the V2 UI click Expert Config, enter
+       `org.lockss.crawler.enabled=false`
+       in the text box and click Update.
+
+3. In the V1 UI, select "Migrate V1 Content".
 
     *   Select a plugin (the number in parentheses is the number of AUs)
 
@@ -47,13 +54,20 @@ or by running the [[development sandbox|LOCKSS 2.0 Sandbox - runcluster]].
 
     *   Click Start.
 
+4. You can see the content appearing in the V2 UI in Daemon Status /
+   Repositories and Namespaces.  If V2 is configured to load the same
+   plugins as V1, the AUs will be created as they're copied.
+
 A migration report will be written on the V1 host to
 `/var/log/lockss/v2migration.txt`, and an error report to
-`/var/log/lockss/v2migration.err`.  If you encounter errors we ask that
-you forward them to us.  We expect some errors at this point -
+`/var/log/lockss/v2migration.err`.  If you encounter errors we ask
+that you forward them to us.  We expect some errors at this point -
 persistent network errors (timeouts, etc.) are not retried forever
 (rerunning the tool will fix these but currently takes prohibitively
 long), there are some differences in Unicode character encoding
 between V1 and V2 repositories, and there are some situations where
 the V1 repository cannot distinguish between two URLs which differ
-only in character encoding or the presence of a final slash.
+only in character encoding or the presence of a final slash.  And of
+course, if an AU is crawled on either V1 or V2 while it's being
+copied, compare errors are likely.  (The final migration tool will
+ensure this doesn't happen.)
