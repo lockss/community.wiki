@@ -30,7 +30,7 @@ build confidence.
 
 ## Instructions
 
-1. Start a LOCKSS V2 cluster, either by [[installing the production version of the system|https://docs.lockss.org/projects/manual/en/unstable/installing/index.html]],
+1. Start a LOCKSS V2 cluster, either by [[installing the production version of the system|https://docs.lockss.org/projects/manual/en/2.0-alpha6/installing/index.html]],
 or by running the [[development sandbox|LOCKSS 2.0 Sandbox - runcluster]].
 
 2. Disable crawling in V2.  This isn't required, but will avoid one
