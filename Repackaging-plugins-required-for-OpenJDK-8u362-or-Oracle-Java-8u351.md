@@ -2,7 +2,7 @@ The most recent updates to Java 8 (OpenJDK 8u362 or Oracle Java 8u351) have disa
 
 The LOCKSS Team is taking care of this repackaging in the Global LOCKSS Network (GLN) and in LOCKSS networks we manage.
 
-To determine which plugin JARs need to be rebuilt, run this one-liner on all the JARs in your plugin registry:
+To determine which plugin JARs need to be rebuilt, run this one-liner on each JAR in your plugin registry:
 
 `unzip -p -C <plugin.jar> meta-inf/manifest.mf | grep -iqE 'sha-?1-digest:' && echo "Fix this one"`
 
