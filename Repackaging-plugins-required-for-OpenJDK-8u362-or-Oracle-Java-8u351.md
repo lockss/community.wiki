@@ -6,4 +6,12 @@ To determine which plugin JARs need to be rebuilt, run this one-liner on each JA
 
 `unzip -p -C <plugin.jar> meta-inf/manifest.mf | grep -iqE 'sha-?1-digest:' && echo "Fix this one"`
 
-Any JAR for which the output is `Fix this one` needs to be rebuilt from source, using the same mechanism that was used to build the JAR in the first place.  No changes to the plugin source are needed, as long as the packaging mechanism is run in a modern Java.
+```
+for j in /path/to/dir/*.jar ; do
+  if test -s "${j}" && unzip -p -C "${j}" meta-inf/manifest.mf | grep -iqE 'sha-?1-digest:' ; then
+    echo "Fix ${j}"
+  fi
+done
+```
+
+This loop will output the list of JARs that need to be rebuilt from source, using the same mechanism that was used to build the JAR in the first place.  No changes to the plugin source are needed, as long as the packaging mechanism is run in a modern Java.
