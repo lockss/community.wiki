@@ -1,4 +1,4 @@
-The most recent updates to Java 8 (OpenJDK 8u362 or Oracle Java 8u351) have disabled SHA-1 signatures in signed JARs.  This prevents the LOCKSS daemon from loading old plugins, which makes it appear as though AUs have disappeared. The solution is to rebuild the old plugin JARs.
+The most recent updates to Java 8 ([OpenJDK 8u362](https://mail.openjdk.org/pipermail/jdk8u-dev/2022-October/015706.html) or [Oracle Java 8u351](https://bugs.java.com/bugdatabase/view_bug.do?bug_id=8274081)) have disabled SHA-1 signatures in signed JARs.  This prevents the LOCKSS daemon from loading plugins that were packaged a long time ago, which makes it appear as though AUs have disappeared. The solution is to rebuild the old plugin JARs.
 
 The LOCKSS Team is taking care of this repackaging in the Global LOCKSS Network (GLN) and in LOCKSS networks we manage.
 
