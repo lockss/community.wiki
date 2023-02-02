@@ -12,4 +12,4 @@ for j in /path/to/dir/*.jar ; do
 done
 ```
 
-This loop will output the list of JARs that need to be rebuilt from source, using the same mechanism that was used to build the JAR in the first place.  No changes to the plugin source are needed, as long as the packaging mechanism is run in a modern Java.
+This loop will output the list of JARs that need to be rebuilt from source, using the same mechanism that was used to build the JAR in the first place.  For each affected plugin, increment the `plugin_version` in the source `.xml` file, package the plugin (using a reasonably recent Java version) and replace the jar in the plugin registry with the newly generated jar.
