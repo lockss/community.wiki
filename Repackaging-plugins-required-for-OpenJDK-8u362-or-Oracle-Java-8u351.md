@@ -2,7 +2,7 @@ The most recent updates to Java 8 ([OpenJDK 8u362](https://mail.openjdk.org/pipe
 
 The LOCKSS Team is taking care of this repackaging in the Global LOCKSS Network (GLN) and in LOCKSS networks we manage.
 
-To determine which plugin JARs need to be rebuilt, run this loop (for an appropriate set of JAR files, represented here as `/path/to/dir/*.jar`):
+To determine which plugin JARs need to be rebuilt, run this shell loop (for an appropriate set of JAR files, represented here as `/path/to/dir/*.jar`):
 
 ```
 for j in /path/to/dir/*.jar ; do
