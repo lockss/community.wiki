@@ -13,3 +13,7 @@ done
 ```
 
 This loop will output the list of JARs that need to be rebuilt from source, using the same mechanism that was used to build the JAR in the first place.  For each affected plugin, increment the `plugin_version` in the source `.xml` file, package the plugin (using a reasonably recent Java version) and replace the JAR in the plugin registry with the newly generated JAR.
+
+### UPDATE
+We've just discovered that the recent Java 8 update disabled more than just SHA-1 signatures.  Certain signing keys generated a long time ago, using a weak cypher algorithm and/or short key length, will no longer be accepted.  The loop above will not detect this problem.  We believe plugins with this problem can be detected by running
+`jarsigner -verify -verbose -strict plugin.jar` and looking for `is considered a security risk` in the output.  In this case it will be necessary to generate a new signing key, use it to regenerate/sign the plugin, and export the new public key to the PLN's public keystore.
