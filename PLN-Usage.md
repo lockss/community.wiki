@@ -1,5 +1,3 @@
-### PLN Usage
-
 This is a brief guide to using LOCKSS in an environment where content
 is stored directly into the system rather than having it collect
 content from websites.  We expect many PLNs will adopt this usage
