@@ -27,6 +27,6 @@ Another difference is that, with crawled AUs, the system doesn't start polling t
 
 To create a Named AU follow these steps
 
-1. Choose a handle for the AU and obtain its AUID using [[POST /auids|http://docs.lockss.org/en/latest/software/apis/laaws-configuration-service.html#calculateAuid]] on any box in the PLN.
+1. Choose a handle for the AU and obtain its AUID using [[POST /auids|https://github.com/lockss/community/wiki/Configuration-Service#post-auids]] on any box in the PLN.
 1. Store all the files, or the first set of files, in the repository of each box using [[POST /artifacts|https://github.com/lockss/community/wiki/Repository-Service#post-artifacts]].
 1. Configure the AU on each box using [[PUT /aus/{auid}|https://github.com/lockss/community/wiki/Configuration-Service#put-ausauid]], passing it the AUID and an [[auConfiguration|https://docs.lockss.org/en/latest/software/apis/laaws-configuration-service.html#auConfiguration]] comprising the AUID and a map with one entry whose key is "handle" and whose value is the chosen handle.
