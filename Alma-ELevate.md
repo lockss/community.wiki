@@ -1,5 +1,7 @@
 **Summary:** This document shows the process of upgrading from Centos 7 to Rocky 8 when a PostgreSQL database is installed on the system and being used for metadata indexing.
+
 **Reference:** https://wiki.almalinux.org/elevate/ELevate-quickstart-guide.html
+
 **Note:** If PostgreSQL is not being used for metadata indexing, all of the PostgreSQL steps can be skipped. We are running all of the commands listed as the root user
 
 ## Instructions
