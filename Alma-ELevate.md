@@ -26,7 +26,7 @@
 #yum update -y
 ```
 
-**Important Note:** If the LOCKSS Daemon was updated during the update process, it is important to stop the service once again with "systemctl stop lockss"
+**Important Note:** If the LOCKSS Daemon was updated during the update process, you must stop the service again with `systemctl stop lockss`
 
 
 4. Install the Alma ELevate repository and the Alma ELevate packages. The first package being installed contains the binaries to run the upgrade process, and the second contains the metadata for Rocky 8
