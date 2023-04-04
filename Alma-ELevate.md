@@ -2,8 +2,6 @@
 
 **Reference:** https://wiki.almalinux.org/elevate/ELevate-quickstart-guide.html
 
-## Instructions
-
 1. Stop LOCKSS and PostgreSQL
 
 ```
