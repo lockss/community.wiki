@@ -21,7 +21,7 @@
 3. Update the system (system is currently Centos7)
 
 ```
-#yum update -y
+# yum update -y
 ```
 
 **Important Note:** If the LOCKSS Daemon was updated during the update process, you must stop the service again with `systemctl stop lockss`
