@@ -26,7 +26,7 @@
 #yum update -y
 ```
 
-Important Note: If the LOCKSS Daemon was updated during the update process, it is important to stop the service once again with "systemctl stop lockss"
+**Important Note:** If the LOCKSS Daemon was updated during the update process, it is important to stop the service once again with "systemctl stop lockss"
 
 
 4. Install the Alma ELevate repository and the Alma ELevate packages. The first package being installed contains the binaries to run the upgrade process, and the second contains the metadata for Rocky 8
@@ -50,7 +50,7 @@ Important Note: If the LOCKSS Daemon was updated during the update process, it i
 # leapp answer --section remove_pam_pkcs11_module_check.confirm=True
 ```
 
-Note: If you are presented with multiple questions that the above commands do not satisfy, please refer to the FAQ at https://wiki.almalinux.org/elevate/ELevate-frequent-issues
+**Important Note:** If you are presented with multiple questions that the above commands do not satisfy, please refer to the FAQ at https://wiki.almalinux.org/elevate/ELevate-frequent-issues
 
 7. Run the upgrade script and reboot the system when it completes
 
@@ -58,7 +58,7 @@ Note: If you are presented with multiple questions that the above commands do no
 # leapp upgrade
 # reboot
 ```
-Important Note: The system will boot into a new GRUB entry named ELevate-Upgrade-Initramfs. Upon booting, the upgrades will continue and may take several minutes to complete. You can only monitor the progress of this portion in the console. The system will automatically reboot after this completes
+**Important Note:** The system will boot into a new GRUB entry named ELevate-Upgrade-Initramfs. Upon booting, the upgrades will continue and may take several minutes to complete. You can only monitor the progress of this portion in the console. The system will automatically reboot after this completes
 
 8. Gain root access, then disable native Rocky PostgreSQL module that comes with Rocky 8. We must disable the native Rocky module because it conflicts with the PostgreSQL repository from the PostgreSQL Group.
 
