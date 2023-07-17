@@ -47,11 +47,18 @@ adds an artifact to the repository.  The request body is multipart/form-data con
 If successful an [[Artifact|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#artifact]] is returned in the response.  That artifact's UUID may be used to commit, read or delete the artifact.  If not committed within 4 hours the artifact will be deleted.
 
 ##### [[POST /archives|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#addArtifacts]]
-Imports artifacts from an archive, currently only WARC archives are supported.  The request body is multipart/form-data containing the following parts:
+Imports artifacts from an archive, currently only WARC archives are supported.  
+
+These optional query args are supported:
+* namespace - optional, default "lockss"
+* excludeStatusPattern - regular expression matching status codes of response records not to import.  (E.g., use "(4|5).." to exclude error responses from a crawler-grnerated WARC)
+* storeDuplicate - if "true", duplicate artifacts will be stored anyway.
+
+The request body is multipart/form-data containing the following parts:
 * auid
 * archive - the WARC file
 
-An artifact will be stored for each response or resource record in the WARC.  The response is a sequence of [[ImportStatus|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#importStatus]] objects describing each artifact added to the repository.
+An artifact will be stored for each response or resource record in the WARC.  If excludeStatusPattern is supplied, response records with a matching HTTP status code will not be stored.  By default, if an artifact with the same namespace/auid/URI already exists in the repository, a new artifact will not be stored if its content would be identical to the (latest) already existing version.  Set storeDuplicate=true to suppress the duplicate check.  The response is a sequence of [[ImportStatus|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#importStatus]] objects describing each artifact added to the repository.
 
 ##### [[PUT /artifacts/{artifactUuid}|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#updateArtifact]]
 commits a just-added artifact.  Artifacts must be committed in order to become permanent.
