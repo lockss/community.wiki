@@ -1,3 +1,5 @@
+This page reflects the upcoming Alpha-7 release.  The Alpha-6 version is [here](https://github.com/lockss/community/wiki/Repository-Service/addbc771d0a63ab5af2de29adfcca59c165fa85f).
+
 ### Artifacts
 
 The LOCKSS repository provides a store of `artifact`s, which are the individual files (plus metadata) that the system stores, audits & repairs, and serves/replays.  Artifacts may be either a complete HTTP response, including the HTTP response headers, or a plain file.  The former are used to preserve web sites, usually collected by the LOCKSS crawler (or other pluggable crawlers) and suitable to be used to replay the site.  Plain files are typically directly stored and retrieved by external clients as part of a PLN infrastructure.  The audit/repair mechanism works the same for both.
