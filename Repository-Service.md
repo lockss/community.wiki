@@ -78,8 +78,23 @@ looks up artifacts in a single AU and returns a paged list of all those that mat
 ##### [[GET /artifacts|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifactsFromAllAus]]
 looks up artifacts across AUs and returns those that match all of the supplied criteria.  The interpretation of the parameters is the same as the preceeding endpoint except:
 * version - optional, must be either `ALL` or `LATEST`, defaults to `ALL`.
-##### [[GET /artifacts/{artifactUuid}|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
-retrieves an artifact's data (payload, and optionally HTTP response status and headers).
+##### [[GET /artifacts/{artifactUuid}/response|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
+retrieves an artifact's data as an HTTP response, with status line, headers and (optionally) body.  This HTTP response is the body of the REST response; it is incumbent upon the client to parse the response into headers and body.
+* artifactUuid - required.
+* includeContent - optional, determines whether the payload will be included in the response.  (Some processes need only the HTTP response headers; some don't know whether they need the content until after examining the response headers.  As the content may be arbitrarily large, including it when not needed may be inefficient.  Hence this enum:
+  * ALWAYS (default) - include content (payload).
+  * NEVER - do not include the conent.
+  * IF_SMALL - include the payload if it's below a threshold size.  (Mitigates the cost of a second request in cases where including the payload is cheap.  Useful when it's not known whether the payload will be needed until the headers are examined.)
+
+The response will have Content-Type: application/http;msgtype=response.  Normally (for response artifacts) the body will be the HTTP response collected by the crawler (with some additional X-Lockss headers).  For resource artifacts, the header part will be synthesized with the Content-Type, Content-Length and X-LockssRepo-Artifact-Digest reflecting the artifact data, preceded by a 200 status line.  Depending on includeContent, the response body may be elided.
+##### [[GET /artifacts/{artifactUuid}/payload|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
+retrieves an artifact's raw data (payload) only.
+* artifactUuid - required.
+* includeContent - optional, as above (though of questionable utility here)
+
+The response body is the raw artifact content, with no headers.  The REST response headers Content-Type (if known), Content-Length and X-Lockss-Payload-Digest reflect the artifact content.
+##### (Deprecated) [[GET /artifacts/{artifactUuid}|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
+retrieves an artifact's data (HTTP response status and headers and optionally payload) as a multipart response.  This endpoint will be removed: efficiently handling large multipart responses in the client has proven difficult.
 * artifactUuid - required.
 * includeContent - optional, determines whether the payload part will be included in the response.  (Some processes need only the HTTP response headers; some don't know whether they need the content until after examining the response headers.  As the content may be arbitrarily large, including it when not needed may be inefficient.  Hence this enum:
   * ALWAYS (default) - include content (payload).
