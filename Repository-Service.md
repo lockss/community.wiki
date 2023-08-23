@@ -59,7 +59,7 @@ Imports artifacts from an archive, currently only WARC archives are supported.
 
 These optional query args are supported:
 * namespace - optional, default "lockss"
-* excludeStatusPattern - regular expression matching status codes of response records not to import.  (E.g., use "(4|5).." to exclude error responses from a crawler-grnerated WARC)
+* excludeStatusPattern - regular expression matching status codes of response records not to import.  (E.g., use "(4|5).." to exclude error responses from a crawler-generated WARC)
 * storeDuplicate - if "true", duplicate artifacts will be stored anyway.
 
 The request body is multipart/form-data containing the following parts:
