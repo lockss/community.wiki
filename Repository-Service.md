@@ -2,7 +2,9 @@ This page reflects the upcoming Alpha-7 release.  The Alpha-6 version is [here](
 
 ### Artifacts
 
-The LOCKSS repository provides a store of `artifact`s, which are the individual files (plus metadata) that the system stores, audits & repairs, and serves/replays.  Artifacts may be either a complete HTTP response, including the HTTP response headers, or a plain file.  The former are used to preserve web sites, usually collected by the LOCKSS crawler (or other pluggable crawlers) and suitable to be used to replay the site.  Plain files are typically directly stored and retrieved by external clients as part of a PLN infrastructure.  The audit/repair mechanism works the same for both.
+The LOCKSS repository provides a store of `artifact`s, which are the individual files (plus metadata) that the system stores, audits & repairs, and serves/replays.  Artifacts may be either a complete HTTP response, including the HTTP response headers, or a plain file.  The former are used to preserve web sites, usually collected by the LOCKSS crawler or other pluggable crawlers. and are suitable to be used to replay the site.  Plain files are typically directly stored and retrieved by external clients as part of a PLN infrastructure.
+The audit/repair mechanism works the same for both.
+The term `payload` always refers to the content exclusive of any HTTP headers (if present).
 
 The repository comprises an artifact index, which stores identifying information and provides lookup and search, and a datastore.  The index is currently implemented in Solr and the datastore is a collection of large WARC files each containing multiple artifact data.  HTTP response artifacts are stored as WARC response records; plain file artifacts are stored as WARC resource records.
 
@@ -26,7 +28,11 @@ The repository REST API, and the Java client library we provide, accommodate arb
 
 This two-stage store/commit is motivated by client processes (such as the LOCKSS crawler) that may need to examine/validate the artifact before deciding whether to store it permanently.  If the artifact fails validation it may be deleted.  If neither committed nor deleted after some time (default 4 hours) it will be automatically deleted.
 
-"Fetch" is also a two step operation.  First an artifact UUID is obtained, either via an artifact lookup/search (with [[GET /aus/{auid}/artifacts|https://github.com/lockss/community/wiki/Repository-Service#get-ausauidartifacts]] or [[GET /artifacts|https://github.com/lockss/community/wiki/Repository-Service#get-artifacts]]), or from a previously returned artifact (e.g., from [[POST /artifacts|https://github.com/lockss/community/wiki/Repository-Service#post-artifacts]].  Then the UUID is used in [[GET /artifacts/{artifactUuid}|https://github.com/lockss/community/wiki/Repository-Service#get-artifactsartifactuuid]] to retrieve the actual data.
+"Fetch" is also a two step operation.  First an artifact UUID is obtained, either via an artifact lookup/search (with [[GET /aus/{auid}/artifacts|https://github.com/lockss/community/wiki/Repository-Service#get-ausauidartifacts]] or [[GET /artifacts|https://github.com/lockss/community/wiki/Repository-Service#get-artifacts]]), or from a previously returned artifact (e.g., from [[POST /artifacts|https://github.com/lockss/community/wiki/Repository-Service#post-artifacts]].  Then the UUID is used in 
+[[GET /artifacts/{artifactUuid}/response|https://github.com/lockss/community/wiki/Repository-Service#get-artifactsartifactuuidresponse]],
+[[GET /artifacts/{artifactUuid}/payload|https://github.com/lockss/community/wiki/Repository-Service#get-artifactsartifactuuidpayload]], or
+[[GET /artifacts/{artifactUuid}|https://github.com/lockss/community/wiki/Repository-Service#deprecated-get-artifactsartifactuuid]],
+to retrieve the actual data.
 
 The same lookup/search endpoints are used to find a single artifact, by fully-specifying the artifact with AUID, URI, and (possibly implicit) version, as well as to search for multiple artifacts, by being less specific.  The former will return 0 or 1 artifacts, the latter 0 or N artifacts.
 
@@ -80,7 +86,7 @@ looks up artifacts in a single AU and returns a paged list of all those that mat
 ##### [[GET /artifacts|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifactsFromAllAus]]
 looks up artifacts across AUs and returns those that match all of the supplied criteria.  The interpretation of the parameters is the same as the preceeding endpoint except:
 * version - optional, must be either `ALL` or `LATEST`, defaults to `ALL`.
-##### [[GET /artifacts/{artifactUuid}/response|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
+##### [[GET /artifacts/{artifactUuid}/response|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#getArtifactDataByResponse]]
 retrieves an artifact's data as an HTTP response, with status line, headers and (optionally) body.  This HTTP response is the body of the REST response; it is incumbent upon the client to parse the response into headers and body.
 * artifactUuid - required.
 * includeContent - optional, determines whether the payload will be included in the response.  (Some processes need only the HTTP response headers; some don't know whether they need the content until after examining the response headers.  As the content may be arbitrarily large, including it when not needed may be inefficient.  Hence this enum:
@@ -89,13 +95,13 @@ retrieves an artifact's data as an HTTP response, with status line, headers and 
   * IF_SMALL - include the payload if it's below a threshold size.  (Mitigates the cost of a second request in cases where including the payload is cheap.  Useful when it's not known whether the payload will be needed until the headers are examined.)
 
 The response will have Content-Type: application/http;msgtype=response.  Normally (for response artifacts) the body will be the HTTP response collected by the crawler (with some additional X-Lockss headers).  For resource artifacts, the header part will be synthesized with the Content-Type, Content-Length and X-LockssRepo-Artifact-Digest reflecting the artifact data, preceded by a 200 status line.  Depending on includeContent, the response body may be elided.
-##### [[GET /artifacts/{artifactUuid}/payload|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
+##### [[GET /artifacts/{artifactUuid}/payload|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#getArtifactDataByPayload]]
 retrieves an artifact's raw data (payload) only.
 * artifactUuid - required.
 * includeContent - optional, as above (though of questionable utility here)
 
 The response body is the raw artifact content, with no headers.  The REST response headers Content-Type (if known), Content-Length and X-Lockss-Payload-Digest reflect the artifact content.
-##### (Deprecated) [[GET /artifacts/{artifactUuid}|https://lockss.readthedocs.io/en/latest/software/apis/laaws-repository-service.html#getArtifact]]
+##### (Deprecated) [[GET /artifacts/{artifactUuid}|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#getArtifactDataByMultipart]]
 retrieves an artifact's data (HTTP response status and headers and optionally payload) as a multipart response.  This endpoint will be removed: efficiently handling large multipart responses in the client has proven difficult.
 * artifactUuid - required.
 * includeContent - optional, determines whether the payload part will be included in the response.  (Some processes need only the HTTP response headers; some don't know whether they need the content until after examining the response headers.  As the content may be arbitrarily large, including it when not needed may be inefficient.  Hence this enum:
