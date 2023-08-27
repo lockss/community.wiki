@@ -1,4 +1,4 @@
-Crawler Service is an extensible [***noun] to various methods of content
+Crawler Service is an extensible service managing various methods of content
 collection.  It provides a REST api which allows clients to request
 and monitor crawls using a variety of collection mechanisms.  ("Crawl"
 in this context means any process which collects content from an
@@ -10,8 +10,6 @@ admins to integrate additional crawlers (similar to the way publisher
 plugins can be defined and loaded into the system).  Any crawler that
 produces WARC files as output can be integrated.
 
-(*** Mention CommandLineCrawler?)
-
 Currently all external crawls are initiated by clients, and the
 content is imported into a Named Archival Unit (see [[PLN
 Usage|PLN-Usage]].  Thus the same crawl must be initiated on each node
@@ -21,7 +19,7 @@ able to define the parameters of external crawls, which will allow
 them to be run automatically on all nodes, as with classic crawls.
 Until that happens, the model for using external crawlers is similar
 to that for [[direct deposit|PLN-Usage]]: obtain an AUID for a Named
-AU, configure the AU, then request a crawl.  See [[Wget Crawler|#Wget-Crawler]] below.
+AU, configure the AU, then request a crawl.  See [[Wget Crawler|#wget-crawler]] below.
 
 ### REST API
 
@@ -53,7 +51,7 @@ The Crawler API accepts and returns three primary objects:
 * crawlDesc - the [[CrawlDesc|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlDesc]] used to request the crawl
 * requestDate - timestamp when the crawl reqest was received.
 * jobId - a unique identifier created by the system when the request is received.
-* jobStatus - a [jobStatus|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#jobStatus]] indicating the current state of the crawl job.
+* jobStatus - a [[jobStatus|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#jobStatus]] indicating the current state of the crawl job.
 * startDate - timestamp when the crawl job started running.
 * endDate - timestamp when the crawl job finished.
 * result - The URL of the Crawler Service (*** ???)
@@ -64,23 +62,21 @@ The fields that are filled in vary depending on the information available from t
 
 ### REST Endpoints
 
-The /jobs endpoints manipulate and query the queue of [[CrawlJobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]]: enqueing, deleting and querying the status of queued or running crawls.  The /crawls endpoint queries detailed information about individual crawls, analogous to the crawl status info available from the classic UI.
+The `/jobs` endpoints manipulate and query the queue of [[CrawlJobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]]: enqueing, deleting and querying the status of queued or running crawls.  The `/crawls` endpoints query detailed information about individual crawls, analogous to the crawl status info available from the classic UI.
 
-##### [[POST /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#queueJob]]
-enqueues a crawl job.  The request body should be a [[CrawlDesc|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlDesc]].  The response is a [[CrawlJob|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]].
+[[POST /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#queueJob]] enqueues a crawl job.  The request body should be a [[CrawlDesc|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlDesc]].  The response is a [[CrawlJob|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]].
 
-##### [[DELETE /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#deleteJobs]]
-deletes all queued and running crawl jobs.
+[[DELETE /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#deleteJobs]] deletes all queued and running crawl jobs.
 
-##### [[GET /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#getJobs]] returns a pager of all queued and running [[CrawlJobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]].
+[[GET /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#getJobs]] returns a pager of all queued and running [[CrawlJobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]].
 
-##### [[DELETE /crawls/{jobId}|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#deleteCrawlById]]
+[[DELETE /crawls/{jobId}|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#deleteCrawlById]]
 deletes the enqueued or running crawl with the specified jobId.
 
-##### [[GET /crawls/{jobId}|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#getCrawlById]]
+[[GET /crawls/{jobId}|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#getCrawlById]]
 returns a [[CrawlStatus|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlStatus]] with detailed information about the selected crawl.
 
-##### [[GET /crawls|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#getCrawls]]
+[[GET /crawls|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#getCrawls]]
 returns a pager of the [[CrawlStatus|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlStatus]] of all known crael jobs.
 
 ### Wget Crawler
@@ -91,7 +87,7 @@ To use wget to crawl an AU, perform the following steps directed at each node on
 
 1. Choose a handle for the AU, to uniquely identify the AU.  Any string is allowed; the same handle must be used on each node.
 1. Obtain the AU's AUID using [[POST /auids|https://github.com/lockss/community/wiki/Configuration-Service#post-auids]] on any box in the PLN.
-1. Configure the AU by sending [[PUT /aus/{auid}|https://github.com/lockss/community/wiki/Configuration-Service#put-ausauid]] to the Configuration Service.  **This step should not be repeated if the AU is already configured, e.g., if the crawl is  rerun, or a different crawl into the same AU is run.  The current mechanism stores some state information as non-definitional parameters in the AU configuration; configuring the AU a second time (e.g., to rerun the crawl, or perform a different crawl into the same AU) will overwrite this state information.  The configuration sent in the request should look like {"auConfig": "auId": "<auid>", {"handle": "<handle>", "features": "crawledAu"}}.
+1. Configure the AU by sending [[PUT /aus/{auid}|https://github.com/lockss/community/wiki/Configuration-Service#put-ausauid]] to the Configuration Service.  **This step should not be repeated if the AU is already configured, e.g., if the crawl is  rerun, or a different crawl into the same AU is run.  The current mechanism stores some state information as non-definitional parameters in the AU configuration; configuring the AU a second time will overwrite this state information.**  The configuration sent in the request should look like {"auConfig": "auId": "_auId_", {"handle": "_handle_", "features": "crawledAu"}}.
 1. Wait for a few seconds to ensure the AU has been created.
-1. Request a crawl by sending [[POST /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#queueJob]] to Crawler Service.  The body should be a [[CrawlDesc|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlDesc]] containing at least auid, crawlKind="newContent", crawlerId="wget", crawlList="<list of start URLs>".  See the script for a suggested value for extraCrawlerData.  If the request is accepted, the resulting jobId will be contained in the returned [[CrawlJobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]].
+1. Request a crawl by sending [[POST /jobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#queueJob]] to Crawler Service.  The body should be a [[CrawlDesc|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlDesc]] containing at least auid, crawlKind="newContent", crawlerId="wget", crawlList="_list of start URLs_".  See the script for a suggested value for extraCrawlerData.  If the request is accepted, the resulting jobId will be contained in the returned [[CrawlJobs|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]].
 1. The status of the crawl can be monitored in Crawler Service's UI, under Daemon Status / Crawl Status.
