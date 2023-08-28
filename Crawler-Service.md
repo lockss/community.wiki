@@ -19,7 +19,7 @@ able to define the parameters of external crawls, which will allow
 them to be run automatically on all nodes, as with classic crawls.
 Until that happens, the model for using external crawlers is similar
 to that for [[direct deposit|PLN-Usage]]: obtain an AUID for a Named
-AU, configure the AU, then request a crawl.  See [[Wget Crawler|#Wget-Crawler]] below.
+AU, configure the AU, then request a crawl.  See [[Wget Crawler|https://github.com/lockss/community/wiki/Crawler-Service#wget-crawler]] below.
 
 ### REST API
 
