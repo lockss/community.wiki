@@ -34,6 +34,7 @@ The Crawler API accepts and returns three primary objects:
 [[CrawlDesc|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlDesc]] contains the parameters necessary to invoke a crawl.  It is used in both requests and status responses.
 
 [[CrawlJob|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlJob]] describes the status of a queued or executing crawl job as an executable or executing entity.  It contains the request info but no details of the actual crawl.
+
 [[CrawlStatus|https://docs.lockss.org/en/latest/software/apis/laaws-crawler-service.html#crawlStatus]] contains the detailed crawler-specific progress of a running or completed crawl.
 
 ##### CrawlDesc
