@@ -1,4 +1,4 @@
-Note: due to deficiencies in the Swagger codegen tools, the auto-generated [[API docs|https://docs.lockss.org/en/latest/software/apis/index.html#]] are missing descriptions of some parameters, and some optional parameters are incorrectly marked required.  Where there are disagreements, the documentation in this wiki should be considered authoritative.  The position of the parameters in the API docs (path argument, query argument, form data, multipart part) is correct.
+Note: due to deficiencies in the Swagger codegen tools, the auto-generated [[API docs|https://docs.lockss.org/en/latest/dev/apis/index.html#]] are missing descriptions of some parameters, and some optional parameters are incorrectly marked required.  Where there are disagreements, the documentation in this wiki should be considered authoritative.  The position of the parameters in the API docs (path argument, query argument, form data, multipart part) is correct.
 
 ### Data Format
 
@@ -14,7 +14,7 @@ Our Java client libraries (`RestLockssRepository`, `RestConfigClient`, etc.) hid
 
 ### API Status
 
-All the services support `GET /apiStatus`, which returns an [[ApiStatus|https://docs.lockss.org/en/latest/software/apis/laaws-repository-service.html#apiStatus]] object containing at least the API version and a `ready` boolean.  Clients should not make other calls to the service unitl `ready` is true.
+All the services support `GET /apiStatus`, which returns an [[ApiStatus|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#apiStatus]] object containing at least the API version and a `ready` boolean.  Clients should not make other calls to the service unitl `ready` is true.
 
 ### [[Repository Service]]
 ### Configuration Service
