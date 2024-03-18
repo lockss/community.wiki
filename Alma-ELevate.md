@@ -2,6 +2,8 @@
 
 **Reference:** https://wiki.almalinux.org/elevate/ELevate-quickstart-guide.html
 
+### The Preupgrade process
+
 1. Stop LOCKSS and PostgreSQL
 
 ```
@@ -46,6 +48,8 @@
 # leapp answer --section remove_pam_pkcs11_module_check.confirm=True
 ```
 
+### The Upgrade
+
 **Important Note:** If you are presented with multiple questions that the above commands do not satisfy, please refer to the FAQ at https://wiki.almalinux.org/elevate/ELevate-frequent-issues
 
 7. Run the upgrade script and reboot the system when it completes
@@ -57,6 +61,9 @@
 **Important Note:** The system will boot into a new GRUB entry named ELevate-Upgrade-Initramfs. Upon booting, the upgrades will continue and may take several minutes to complete. You can only monitor the progress of this portion in the console. The system will automatically reboot after this completes
 
 8. Gain root access, then disable native Rocky PostgreSQL module that comes with Rocky 8. We must disable the native Rocky module because it conflicts with the PostgreSQL repository from the PostgreSQL Group.
+
+
+### Fixing PostgreSQL and Completing upgrade
 
 ```
 # dnf -y module disable postgresql
