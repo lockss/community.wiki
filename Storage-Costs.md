@@ -20,7 +20,7 @@ If the creation of a LOCKSS network is considered, multiplying by the number of 
 
 | Product | Disks | Disk arrays | Usable capacity | Price | Annualized cost |
 |-|-|-|-|-|-|
-| Thinkmate RAX XS4-11E3 | 4 x 20 TB | 1 x 4 disks (RAID 5) | **60 TB** | $4,840 | **16.13$/TB/yr** (**16.13¢/GB/yr**) |
-| Thinkmate RAX XS4-11E3 | 4 x 20 TB | 1 x 4 disks (RAID 5) | **60 TB** | $4,840 | **16.13$/TB/yr** (**16.13¢/GB/yr**) |
+| Thinkmate RAX XS4-11E3 | 4 x 20TB | 1 x 4 disks (RAID 5) | **60 TB** | $4,840 | **16.13$/TB/yr** (**16.13¢/GB/yr**) |
+| Thinkmate RAX QS12-12E7 | 12 x 20TB | 1 x 12 disks (RAID 6) | **200 TB** | $10,060 | **10.06$/TB/yr** (**10.06¢/GB/yr**) |
 
 
