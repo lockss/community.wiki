@@ -18,9 +18,9 @@ If the creation of a LOCKSS network is considered, multiplying by the number of 
 
 ## Examples
 
-| Vendor | Product | Disks | Disk arrays | RAID level | Usable capacity | Price | $/TB/yr | ¢/GB/yr |
-|-|-|-|-|-|-|-|-|-|
-| Thinkmate | RAX XS4-11E3 | 4 x 20 TB | 1 x 4 disks | 5 | **60 TB** | $4,840 | **16.13$/TB/yr** | **16.13¢/GB/yr** |
-| Thinkmate | RAX XS4-11E3 | 4 x 20 TB | 1 x 4 disks | 5 | **60 TB** | $4,840 | **16.13$/TB/yr** | **16.13¢/GB/yr** |
+| Product | Disks | Disk arrays | Usable capacity | Price | Annualized cost |
+|-|-|-|-|-|-|
+| Thinkmate RAX XS4-11E3 | 4 x 20 TB | 1 x 4 disks (RAID 5) | **60 TB** | $4,840 | **16.13$/TB/yr** (**16.13¢/GB/yr**) |
+| Thinkmate RAX XS4-11E3 | 4 x 20 TB | 1 x 4 disks (RAID 5) | **60 TB** | $4,840 | **16.13$/TB/yr** (**16.13¢/GB/yr**) |
 
 
