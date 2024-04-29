@@ -18,10 +18,10 @@ If the creation of a LOCKSS network is considered, multiplying by the number of 
 
 ## Examples
 
-| Product | Disks | Disk arrays | Usable capacity | Price | 5-year cost starting at |
+| Product | Disks | Disk arrays | Usable capacity | Price | 5-year lifetime cost starting at |
 |:-|-:|:-|-:|-:|-:|
-| Thinkmate RAX XS4-11E3 (1U) | 4x20TB | 1 x 4 disks (RAID 5) | **60 TB** | $4,840 | **16.13$/TB/yr** (**1.61¢/GB/yr**) |
-| Thinkmate RAX QS12-12E7 (2U) | 12x20TB | 1 x 12 disks (RAID 6) | **200 TB** | $10,060 | **10.06$/TB/yr** (**1.00¢/GB/yr**) |
-| Thinkmate STX-NL QE36-14E3 (4U) | 36x20TB | 3 x 12 disks (RAID 6) | **600 TB** | $22,219 | **7.40$/TB/yr** (**0.74¢/GB/yr**) |
+| Thinkmate RAX XS4-11E3 (1U) | 4x20TB | 1 x 4 disks (RAID 5) | 60 TB | $4,840 | 16.13$/TB/yr = 1.61¢/GB/yr |
+| Thinkmate RAX QS12-12E7 (2U) | 12x20TB | 1 x 12 disks (RAID 6) | 200 TB | $10,060 | 10.06$/TB/yr = 1.00¢/GB/yr |
+| Thinkmate STX-NL QE36-14E3 (4U) | 36x20TB | 3 x 12 disks (RAID 6) | 600 TB | $22,219 | 7.40$/TB/yr = 0.74¢/GB/yr |
 
 
