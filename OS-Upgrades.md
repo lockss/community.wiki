@@ -14,6 +14,22 @@ Upgrades paths out of CentOS 6, CentOS 7, CentOS 8, CentOS Stream 8, RHEL 7, and
 
 ![OS upgrades diagram](https://github.com/user-attachments/assets/1ba79008-289a-4756-a1ad-23ef54112b8f)
 
+We provide guidance for the seven tools represented above:
+
+*   [Alma ELevate](#alma-elevate) (orange arrows)
+
+*   [Leapp for Oracle](#leapp-for-oracle) (yellow arrows)
+
+*   [Leapp for RHEL](#leapp-for-rhel) (blue arrows)
+
+*   [migrate2rocky](#migrate2rocky) (purple arrow)
+
+*   [almalinux-deploy](#almalinux-deploy) (magenta arrow)
+
+*   [centos2ol](#centos2ol) (gray arrow)
+
+*   [convert2RHEL](#convert2rhel) (black arrow)
+
 # Alma ELevate
 
 Alma ELevate is a tool that can be used to upgrade:
