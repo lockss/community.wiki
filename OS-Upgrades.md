@@ -1,0 +1,57 @@
+> **TL;DR:**
+>
+> **CentOS 6, CentOS 7, CentOS 8, CentOS Stream 8, RHEL 7, (and soon Oracle Linux 7), have all reached end-of-life and are no longer receiving security updates. LOCKSS 1.x users who wish to migrate to LOCKSS 2.x _on the same host_ must upgrade to an actively-supported operating system in the RHEL 8 or RHEL 9 family, such as Rocky Linux 8 or 9, AlmaLinux OS 8 or 9, Oracle Linux 8 or 9, or RHEL 8 or 9.**
+
+Many LOCKSS 1.x users are running an operating system in the RHEL 7 family (largely CentOS 7, but also Oracle Linux 7 and RHEL 7), or other operating systems in the CentOS family (such as CentOS 6, CentOS 8, or CentOS Stream 8). These operating systems have all reached end-of-life and are no longer receiving security updates. (Oracle Linux 7 has a reprieve until December 2024, but should be included in this list of end-of-life operating systems.)
+
+[Migrating from LOCKSS 1.x to LOCKSS 2.x](https://docs.lockss.org/en/latest/migration/index.html) can be in done in [one of two scenarios](https://docs.lockss.org/en/latest/migration/overview.html#migration-scenario):
+
+*   Provisioning a new host for LOCKSS 2.x ([recommended](https://docs.lockss.org/en/latest/migration/overview.html#new-host-recommended)), which can then use almost any flavor of Linux, including actively-supported operating system in the RHEL 8 or RHEL 9 family, but also options new to the LOCKSS ecosystem such as Ubuntu, Debian, Fedora Linux, and more,
+
+*   Or co-installing LOCKSS 1.x and LOCKSS 2.x on the same host, **which requires upgrading the operating system to an actively-supported operating system in the RHEL 8 or RHEL 9 family, such as Rocky Linux 8 or 9, AlmaLinux OS 8 or 9, Oracle Linux 8 or 9, or RHEL 8 or 9.**
+
+Upgrades paths out of CentOS 6, CentOS 7, CentOS 8, CentOS Stream 8, RHEL 7, and Oracle Linux 7, are presented in this flow chart:
+
+![OS upgrades diagram](https://github.com/user-attachments/assets/1ba79008-289a-4756-a1ad-23ef54112b8f)
+
+# Alma ELevate
+
+Alma ELevate is a tool that can be used to upgrade:
+
+*   From CentOS 6 to CentOS 7,
+
+*   From CentOS 7 to Rocky Linux 8 (and from Rocky Linux 8 to Rocky Linux 9),
+
+*   From CentOS 7 to AlmaLinux OS 8 (and from AlmaLinux OS 8 to AlmaLinux OS 9),
+
+*   From CentOS 7 to Oracle Linux OS 8,
+
+*   From CentOS 7 to EuroLinux 8 (and from EuroLinux 8 to EuroLinux 9).
+
+Alma ELevate can also be used to upgrade from CentOS 7 to CentOS Stream 8, and then another process can be used to upgrade from CentOS Stream 8 to CentOS Stream 9, but this is not recommended. If you use Alma ELevate to upgrade from CentOS 7 to Oracle Linux OS 8, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
+
+The LOCKSS Community Wiki page [Alma ELevate](Alma-ELevate) provides guidance for how to use this tool, and the LOCKSS support team stands ready to assist you with it.
+
+# Leapp for Oracle
+
+Leapp for Oracle is a tool that can be used to upgrade from Oracle Linux 7 to Oracle Linux 8 (and from Oracle Linux 8 to Oracle Linux 9).
+
+# Leapp for RHEL
+
+Leapp for RHEL is a tool that can be used to upgrade from RHEL 7 to RHEL 8 (and from RHEL 8 to RHEL 9).
+
+# migrate2rocky
+
+migrate2rocky is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to Rocky Linux 8. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from Rocky Linux 8 to Rocky Linux 9.
+
+# almalinux-deploy
+
+almalinux-deploy is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to AlmaLinux OS 8. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from AlmaLinux OS 8 to AlmaLinux OS 9.
+
+# centos2ol
+
+centos2ol is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to Oracle Linux 8. You will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
+
+# convert2RHEL
+
+convert2RHEL is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to RHEL 8. You will then need to use [Leapp for RHEL](#leapp-for-rhel) to upgrade from from RHEL 8 to RHEL 9.
