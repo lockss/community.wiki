@@ -18,40 +18,40 @@ Upgrades paths out of CentOS 6, CentOS 7, CentOS 8, CentOS Stream 8, RHEL 7, and
 
 Alma ELevate is a tool that can be used to upgrade:
 
-*   From CentOS 6 to CentOS 7,
+*   **From CentOS 6 to CentOS 7**,
 
-*   From CentOS 7 to Rocky Linux 8 (and from Rocky Linux 8 to Rocky Linux 9),
+*   **From CentOS 7 to Rocky Linux 8** (and **from Rocky Linux 8 to Rocky Linux 9**),
 
-*   From CentOS 7 to AlmaLinux OS 8 (and from AlmaLinux OS 8 to AlmaLinux OS 9),
+*   **From CentOS 7 to AlmaLinux OS 8** (and **from AlmaLinux OS 8 to AlmaLinux OS 9**),
 
-*   From CentOS 7 to Oracle Linux OS 8,
+*   **From CentOS 7 to Oracle Linux OS 8**,
 
-*   From CentOS 7 to EuroLinux 8 (and from EuroLinux 8 to EuroLinux 9).
+*   **From CentOS 7 to EuroLinux 8** (and **from EuroLinux 8 to EuroLinux 9**).
 
-Alma ELevate can also be used to upgrade from CentOS 7 to CentOS Stream 8, and then another process can be used to upgrade from CentOS Stream 8 to CentOS Stream 9, but this is not recommended. If you use Alma ELevate to upgrade from CentOS 7 to Oracle Linux OS 8, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
+Alma ELevate can also be used to upgrade **from CentOS 7 to CentOS Stream 8**, and then another process can be used to upgrade from CentOS Stream 8 to CentOS Stream 9, but this is not recommended. If you use Alma ELevate to upgrade from CentOS 7 to Oracle Linux OS 8, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
 
 The LOCKSS Community Wiki page [Alma ELevate](Alma-ELevate) provides guidance for how to use this tool, and the LOCKSS support team stands ready to assist you with it.
 
 # Leapp for Oracle
 
-Leapp for Oracle is a tool that can be used to upgrade from Oracle Linux 7 to Oracle Linux 8 (and from Oracle Linux 8 to Oracle Linux 9).
+Leapp for Oracle is a tool that can be used to upgrade **from Oracle Linux 7 to Oracle Linux 8** (and **from Oracle Linux 8 to Oracle Linux 9**).
 
 # Leapp for RHEL
 
-Leapp for RHEL is a tool that can be used to upgrade from RHEL 7 to RHEL 8 (and from RHEL 8 to RHEL 9).
+Leapp for RHEL is a tool that can be used to upgrade **from RHEL 7 to RHEL 8** (and **from RHEL 8 to RHEL 9**).
 
 # migrate2rocky
 
-migrate2rocky is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to Rocky Linux 8. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from Rocky Linux 8 to Rocky Linux 9.
+migrate2rocky is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to Rocky Linux 8**. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from Rocky Linux 8 to Rocky Linux 9.
 
 # almalinux-deploy
 
-almalinux-deploy is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to AlmaLinux OS 8. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from AlmaLinux OS 8 to AlmaLinux OS 9.
+almalinux-deploy is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to AlmaLinux OS 8**. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from AlmaLinux OS 8 to AlmaLinux OS 9.
 
 # centos2ol
 
-centos2ol is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to Oracle Linux 8. You will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
+centos2ol is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to Oracle Linux 8**. You will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
 
 # convert2RHEL
 
-convert2RHEL is a tool that can be used to upgrade from CentOS 8 or CentOS Stream 8 to RHEL 8. You will then need to use [Leapp for RHEL](#leapp-for-rhel) to upgrade from from RHEL 8 to RHEL 9.
+convert2RHEL is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to RHEL 8**. You will then need to use [Leapp for RHEL](#leapp-for-rhel) to upgrade from from RHEL 8 to RHEL 9.
