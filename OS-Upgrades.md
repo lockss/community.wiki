@@ -46,7 +46,7 @@ Alma ELevate is a tool that can be used to upgrade:
 
 *   **From CentOS 7 to EuroLinux 8** and **from EuroLinux 8 to EuroLinux 9**.
 
-Alma ELevate can also be used to upgrade **from CentOS 7 to CentOS Stream 8**, and then another process can be used to upgrade from CentOS Stream 8 to CentOS Stream 9, but this is not recommended. If you use Alma ELevate to upgrade from CentOS 7 to Oracle Linux OS 8, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
+Alma ELevate can also be used to upgrade from CentOS 7 to CentOS Stream 8, and then another process can be used to upgrade from CentOS Stream 8 to CentOS Stream 9, but this is not recommended. If you use Alma ELevate to upgrade from CentOS 7 to Oracle Linux OS 8, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 8 to Oracle Linux 9.
 
 The LOCKSS Community Wiki page [Alma ELevate](Alma-ELevate) provides guidance for how to use this tool, and the LOCKSS support team stands ready to assist you with it.
 
