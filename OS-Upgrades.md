@@ -50,7 +50,17 @@ The LOCKSS Community Wiki page [Alma ELevate](Alma-ELevate) provides guidance fo
 
 # Leapp for Oracle
 
-Leapp for Oracle is a tool that can be used to upgrade **from Oracle Linux 7 to Oracle Linux 8** (and **from Oracle Linux 8 to Oracle Linux 9**).
+Leapp for Oracle is a tool that can be used to upgrade **from Oracle Linux 7 to Oracle Linux 8** and **from Oracle Linux 8 to Oracle Linux 9**.
+
+Resources:
+
+*   [Upgrading Systems With Leapp](https://docs.oracle.com/en/operating-systems/oracle-linux/8/leapp) in the [Oracle Linux 8 Documentation](https://docs.oracle.com/en/operating-systems/oracle-linux/8/index.html), documenting the upgrade from Oracle Linux 7 to Oracle Linux 8.
+*   [Oracle Linux Upgrades with Leapp](https://www.youtube.com/watch?v=kxeBILa3YNc) on the [Oracle Learning](https://www.youtube.com/@OracleLearning) channel on [Youtube](https://www.youtube.com/), demonstrating the upgrade from Oracle Linux 7 to Oracle Linux 8.
+*   [Simplifying In-Place Upgrade from Oracle Linux 7 to 8 with Leapp](https://blogs.oracle.com/linux/post/simplifying-in-place-upgrade-from-oracle-linux-7-to-8-with-leapp) on the [Oracle Blogs](https://blogs.oracle.com/), a blog post discussing the upgrade from Oracle Linux 7 to Oracle Linux 8.
+*   [Upgrading System With Leapp](https://docs.oracle.com/en/operating-systems/oracle-linux/9/leapp/) in the [Oracle Linux 9 Documentation](https://docs.oracle.com/en/operating-systems/oracle-linux/9/index.html), documenting the upgrade from Oracle Linux 8 to Oracle Linux 9.
+*   [Upgrade Oracle Linux 8 to Oracle Linux 9 using Leapp](https://blogs.oracle.com/linux/post/upgrade-oracle-linux-8-to-oracle-linux-9-using-leapp) on the [Oracle Blogs](https://blogs.oracle.com/), a blog post discussing the upgrade from Oracle Linux 8 to Oracle Linux 9.
+
+_The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # Leapp for RHEL
 
