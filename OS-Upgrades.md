@@ -1,6 +1,8 @@
-> **TL;DR:**
->
+# TL;DR
+
 > **CentOS 6, CentOS 7, CentOS 8, CentOS Stream 8, RHEL 7, (and soon Oracle Linux 7), have all reached end-of-life and are no longer receiving security updates. LOCKSS 1.x users who wish to migrate to LOCKSS 2.x _on the same host_ must upgrade to an actively-supported operating system in the RHEL 8 or RHEL 9 family, such as Rocky Linux 8 or 9, AlmaLinux OS 8 or 9, Oracle Linux 8 or 9, or RHEL 8 or 9.**
+
+# Introduction
 
 Many LOCKSS 1.x users are running an operating system in the RHEL 7 family (largely CentOS 7, but also Oracle Linux 7 and RHEL 7), or other operating systems in the CentOS family (such as CentOS 6, CentOS 8, or CentOS Stream 8). These operating systems have all reached end-of-life and are no longer receiving security updates. (Oracle Linux 7 has a reprieve until December 2024, but should be included in this list of end-of-life operating systems.)
 
