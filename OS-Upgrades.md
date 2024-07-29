@@ -64,7 +64,14 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # Leapp for RHEL
 
-Leapp for RHEL is a tool that can be used to upgrade **from RHEL 7 to RHEL 8** (and **from RHEL 8 to RHEL 9**).
+Leapp for RHEL is a tool that can be used to upgrade **from RHEL 7 to RHEL 8** and **from RHEL 8 to RHEL 9**.
+
+Resources:
+
+*   [Upgrading from RHEL 7 to RHEL 8](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/upgrading_from_rhel_7_to_rhel_8/index) in the [RHEL 8 Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/), documenting the upgrade from RHEL 7 to RHEL 8.
+*   [Upgrading from RHEL 8 to RHEL 9](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/upgrading_from_rhel_8_to_rhel_9/index) in the [RHEL 9 Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/), documenting the upgrade from RHEL 8 to RHEL 9.
+
+_The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # migrate2rocky
 
