@@ -64,7 +64,11 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # Leapp for RHEL
 
-Leapp for RHEL is a tool that can be used to upgrade **from RHEL 7 to RHEL 8** and **from RHEL 8 to RHEL 9**.
+Leapp for RHEL is a tool that can be used to upgrade:
+
+*   **From RHEL 7 to RHEL 8**,
+
+*   **From RHEL 8 to RHEL 9**.
 
 Resources:
 
@@ -75,7 +79,35 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # migrate2rocky
 
-migrate2rocky is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to Rocky Linux 8**. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from Rocky Linux 8 to Rocky Linux 9.
+`migrate2rocky` is a tool that can be used to upgrade:
+
+*   **From CentOS 8 to Rocky Linux 8**,
+
+*   **From CentOS Stream 8 to Rocky Linux 8**,
+
+*   **From AlmaLinux OS 8 to Rocky Linux 8**,
+
+*   **From Oracle Linux 8 to Rocky Linux 8**,
+
+*   **From RHEL 8 to Rocky Linux 8**.
+
+You will then need to use [Alma ELevate](#alma-elevate) to upgrade from Rocky Linux 8 to Rocky Linux 9.
+
+Likewise, `migrate2rocky9` is a tool that can be used to upgrade:
+
+*   **From CentOS Stream 9 to Rocky Linux 9**,
+
+*   **From AlmaLinux OS 9 to Rocky Linux 9**,
+
+*   **From Oracle Linux 9 to Rocky Linux 9**,
+
+*   **From RHEL 9 to Rocky Linux 9**.
+
+Resources:
+
+*   [How to migrate to Rocky Linux from CentOS Stream, CentOS, AlmaLinux, RHEL, or Oracle Linux](https://docs.rockylinux.org/guides/migrate2rocky/) in the [Rocky Linux Documentation](https://docs.rockylinux.org/), documenting these upgrade paths.
+
+_The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # almalinux-deploy
 
