@@ -117,7 +117,27 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # almalinux-deploy
 
-almalinux-deploy is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to AlmaLinux OS 8**. You will then need to use [Alma ELevate](#alma-elevate) to upgrade from AlmaLinux OS 8 to AlmaLinux OS 9.
+``almalinux-deploy`` is a tool that can be used to upgrade:
+
+*  **From CentOS 8 to AlmaLinux OS 8**,
+
+*  **From CentOS Stream 8 to AlmaLinux OS 8** and **from CentOS Stream 9 to AlmaLinux OS 9**,
+
+and additionally:
+
+*  **From Rocky Linux 8 to AlmaLinux OS 8** and **from Rocky Linux 9 to AlmaLinux OS 9**,
+
+*  **From Oracle Linux 8 to AlmaLinux OS 8** and **from Oracle Linux 9 to AlmaLinux OS 9**,
+
+*  **From RHEL 8 to AlmaLinux OS 8** and **from RHEL 9 to AlmaLinux OS 9**.
+
+If you upgrade to AlmaLinux OS 8, you will then need to use [Alma ELevate](#alma-elevate) to upgrade from AlmaLinux OS 8 to AlmaLinux OS 9.
+
+Resources:
+
+*   [AlmaLinux Migration Guide](https://wiki.almalinux.org/documentation/migration-guide.html) in the [AlmaLinux Wiki](https://wiki.almalinux.org/), documenting these upgrade paths.
+
+_The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # centos2ol
 
