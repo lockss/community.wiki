@@ -143,7 +143,7 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 ``centos2ol`` is a tool that can be used to move **from CentOS or Rocky to the equivalent Oracle Linux**. If you move from a distro that is less than 9, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from that Oracle Linux to 7, or 8, or 9.
 
-centos2ol.sh can be used to upgrade:
+centos2ol.sh can be used to convert:
 
 *  **From CentOS 6 to Oracle Linux 6**,
 
@@ -153,7 +153,7 @@ centos2ol.sh can be used to upgrade:
 
 and additionally:
 
-*  **From Rocky Linux 8 to Oracle Linux 8**
+*  **From Rocky Linux 8 to Oracle Linux 8**,
  
 *  **From Rocky Linux 9 to Oracle Linux 9**
 
@@ -165,4 +165,32 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # convert2RHEL
 
-convert2RHEL is a tool that can be used to upgrade **from CentOS 8 or CentOS Stream 8 to RHEL 8**. You will then need to use [Leapp for RHEL](#leapp-for-rhel) to upgrade from from RHEL 8 to RHEL 9.
+``convert2RHEL`` is a conversion tool that can be used to convert **from CentOS, Alma, Oracle, or Rocky to RHEL**. If you convert from a version less than 9, you will need to use [Leapp for RHEL](#leapp-for-rhel) to upgrade to the desired RHEL version.
+
+convert2RHEL can be used to convert:
+
+*  **From CentOS 7 to RHEL 7**,
+
+*  **From CentOS 8 to RHEL 8**,
+
+*  **From Oracle Linux 7 to RHEL 7**,
+
+*  **From Oracle Linux 8 to RHEL 8**,
+
+*  **From Alma Linux to RHEL 8**,
+
+*  **From Rocky 8 to RHEL 8**
+
+and additionally (see [unsupported conversions](https://access.redhat.com/articles/2360841) for information on the next two):
+
+*  **From Scientific Linux 7 to RHEL 7**,
+ 
+*  **From CentOS Stream 8 to RHEL 8**
+
+Resources:
+
+*   [Converting from a Linux distribution to RHEL using the Convert2RHEL utility](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html-single/converting_from_a_linux_distribution_to_rhel_using_the_convert2rhel_utility/index#idm139634282451696)
+
+*   [Guidance on conversions from CentOS 6 and Oracle Linux 6](https://access.redhat.com/articles/2360841)
+
+_The LOCKSS Support team is ready to assist you with these upgrade procedures._
