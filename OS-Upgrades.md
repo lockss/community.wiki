@@ -141,25 +141,23 @@ _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
 # centos2ol
 
-``centos2ol`` is a tool that can be used to move **from CentOS or Rocky to the equivalent Oracle Linux**. If you move from a distro that is less than 9, you will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from that Oracle Linux to 7, or 8, or 9.
-
-centos2ol.sh can be used to convert:
+``centos2ol`` is a tool that can be used to upgrade:
 
 *  **From CentOS 6 to Oracle Linux 6**,
 
 *  **From CentOS 7 to Oracle Linux 7**,
 
-*  **From CentOS 8 to Oracle Linux 8**
+*  **From CentOS 8 to Oracle Linux 8**,
 
 and additionally:
 
-*  **From Rocky Linux 8 to Oracle Linux 8**,
- 
-*  **From Rocky Linux 9 to Oracle Linux 9**
+*  **From Rocky Linux 8 to Oracle Linux 8** and **from Rocky Linux 9 to Oracle Linux 9**.
+
+You will then need to use [Leapp for Oracle](#leapp-for-oracle) to upgrade from Oracle Linux 6 to 7, 7 to 8, and 8 to 9.
 
 Resources:
 
-*   [Switch to Oracle Linux](https://docs.oracle.com/en/solutions/migrate-centos-ora-linux/switch-oracle-linux1.html#GUID-DDCDDD86-BF2F-43CF-AB95-6D7CB626763C) will prepare you to run the [centos2ol.sh script](https://github.com/oracle/centos2ol)
+*   [Switch to Oracle Linux](https://docs.oracle.com/en/solutions/migrate-centos-ora-linux/switch-oracle-linux1.html) will prepare you to run the [centos2ol.sh script](https://github.com/oracle/centos2ol)
 
 _The LOCKSS Support team is ready to assist you with these upgrade procedures._
 
