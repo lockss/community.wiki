@@ -39,6 +39,7 @@ The CentOS 7 repositories are no longer valid. If you have not swapped to the Ce
 4. Install the Alma ELevate repository and the Alma ELevate packages. The first package being installed contains the binaries to run the upgrade process, and the second contains the metadata for Rocky 8
 
 ```
+# sudo yum install -y http://repo.almalinux.org/elevate/elevate-release-latest-el$(rpm --eval %rhel).noarch.rpm
 # yum install -y leapp-upgrade leapp-data-rocky
 ```
 
@@ -119,7 +120,7 @@ The PostgreSQL repo has been updated and the GPG key has been changed. In order 
 # rpm -qf /etc/yum.repos.d/pgdg-redhat-all.repo
   pgdg-redhat-repo-35.0-40PGDG.noarch
 # yum remove pgdg-redhat-repo-35.0-40PGDG.noarch
-# $ sudo yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+# $ sudo yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 ```
 
 2. At least X MB more space needed on the filesystem
