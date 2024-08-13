@@ -17,6 +17,13 @@
 # systemctl disable lockss
 # systemctl disable postgresql-14
 ```   
+**Important Note:** The CentOS 7 repositories are no longer valid. If you have not swapped to the CentOS vault, you can use the CentOS 7 mirror that the AlmaLinux organization has put together for ELevate:
+
+```
+# sudo curl -o /etc/yum.repos.d/CentOS-Base.repo https://el7.repo.almalinux.org/centos/CentOS-Base.repo
+# sudo yum upgrade -y
+# sudo reboot
+```
 
 3. Update the system (system is currently Centos7)
 
@@ -30,7 +37,6 @@
 4. Install the Alma ELevate repository and the Alma ELevate packages. The first package being installed contains the binaries to run the upgrade process, and the second contains the metadata for Rocky 8
 
 ```
-# yum install -y http://repo.almalinux.org/elevate/elevate-release-latest-el7.noarch.rpm
 # yum install -y leapp-upgrade leapp-data-rocky
 ```
 
