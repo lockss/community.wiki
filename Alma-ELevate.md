@@ -2,6 +2,15 @@
 
 **Reference:** https://wiki.almalinux.org/elevate/ELevate-quickstart-guide.html
 
+### Important First Step:
+The CentOS 7 repositories are no longer valid. If you have not swapped to the CentOS vault, you can use the CentOS 7 mirror that the AlmaLinux organization has put together for ELevate:
+
+```
+# sudo curl -o /etc/yum.repos.d/CentOS-Base.repo https://el7.repo.almalinux.org/centos/CentOS-Base.repo
+# sudo yum upgrade -y
+# sudo reboot
+```
+
 ### The Preupgrade process
 
 1. Stop LOCKSS and PostgreSQL
@@ -17,13 +26,6 @@
 # systemctl disable lockss
 # systemctl disable postgresql-14
 ```   
-**Important Note:** The CentOS 7 repositories are no longer valid. If you have not swapped to the CentOS vault, you can use the CentOS 7 mirror that the AlmaLinux organization has put together for ELevate:
-
-```
-# sudo curl -o /etc/yum.repos.d/CentOS-Base.repo https://el7.repo.almalinux.org/centos/CentOS-Base.repo
-# sudo yum upgrade -y
-# sudo reboot
-```
 
 3. Update the system (system is currently Centos7)
 
