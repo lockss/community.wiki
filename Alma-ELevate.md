@@ -7,8 +7,6 @@ The CentOS 7 repositories are no longer valid. If you have not swapped to the Ce
 
 ```
 # curl -o /etc/yum.repos.d/CentOS-Base.repo https://el7.repo.almalinux.org/centos/CentOS-Base.repo
-# yum upgrade -y
-# reboot
 ```
 
 ### The Preupgrade process
@@ -32,7 +30,8 @@ The CentOS 7 repositories are no longer valid. If you have not swapped to the Ce
 3. Update the system (system is currently Centos7)
 
 ```
-# yum update -y
+# yum upgrade -y
+# reboot
 ```
 
 **Important Note:** If the LOCKSS Daemon was updated during the update process, you must stop the service again with `systemctl stop lockss`
@@ -41,7 +40,7 @@ The CentOS 7 repositories are no longer valid. If you have not swapped to the Ce
 4. Install the Alma ELevate repository and the Alma ELevate packages. The first package being installed contains the binaries to run the upgrade process, and the second contains the metadata for Rocky 8
 
 ```
-# sudo yum install -y http://repo.almalinux.org/elevate/elevate-release-latest-el$(rpm --eval %rhel).noarch.rpm
+# yum install -y http://repo.almalinux.org/elevate/elevate-release-latest-el$(rpm --eval %rhel).noarch.rpm
 # yum install -y leapp-upgrade leapp-data-rocky
 ```
 
