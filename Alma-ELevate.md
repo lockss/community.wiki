@@ -58,6 +58,12 @@ The CentOS 7 repositories are no longer valid. If you have not swapped to the Ce
 # leapp answer --section remove_pam_pkcs11_module_check.confirm=True
 ```
 
+Re-run the "preupgrade" script to ensure the changes above have satisfied leapp.
+
+```
+# leapp preupgrade
+```
+
 ### The Upgrade
 
 **Important Note:** If you are presented with multiple questions that the above commands do not satisfy, please refer to the FAQ at https://wiki.almalinux.org/elevate/ELevate-frequent-issues
