@@ -3,7 +3,7 @@ Building LOCKSS Plugins
 Plugins are normally built and packaged using a framework written in Maven.
 To create a project in which to store and build plugins, use the `lockss-plugins-archetype`.
 * Change to the directory you want to be the parent of your new plugins project
-* Generate a new Maven project with<br>`mvn archetype:generate -DarchetypeGroupId=org.lockss -DarchetypeArtifactId=lockss-plugins-archetype -DarchetypeVersion=1.2.0-SNAPSHOT`
+* Generate a new Maven project with<br>`mvn archetype:generate -DarchetypeGroupId=org.lockss -DarchetypeArtifactId=lockss-plugins-archetype`
 <br>(Or run `bin/create_plugins_project` in the `laaws-dev-scripts` project.)
 <br>Answer the questions:
   * `Define value for property 'groupId':` Enter the toplevel identifier for your group/institution, e.g., `org.`_institution_.
