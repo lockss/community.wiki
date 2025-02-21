@@ -8,7 +8,7 @@ The easiest way to experiment with LOCKSS 2.0, both general operation and the RE
     * `git checkout develop`
   * or fetch and unzip https://github.com/lockss/laaws-dev-scripts/archive/refs/heads/develop.zip  
 (If you intend to work with this framework over time, it's better to use `git clone` as that will make it easier to obtain updates.)
-* See directions in the runcluster [[README|https://github.com/lockss/laaws-dev-scripts/tree/develop/runcluster]].  In most cases it's best to run the snapshot artifacts.  (Note: currently Java 8 must be used.)
+* See directions in the runcluster [[README|https://github.com/lockss/laaws-dev-scripts/tree/develop/runcluster]].  In most cases it's best to run the snapshot artifacts.  (Note: currently Java 17 must be used.)
 * The services' REST APIs can be accessed at the following URLs.  Append `swagger-ui.html` to these URLs to access a tool to interact with the APIs in a browser.
   * Repository Service: `http://localhost:24610/`
   * Config Service: `http://localhost:24620/`
