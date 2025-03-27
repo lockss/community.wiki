@@ -19,8 +19,8 @@ An overview of the leadership structure and the responsibilities of each role.
 An overview of the technical specification of the network, along with the staff technical skills needed on the member’s end to be able to participate fully in the network, as a cache or to deposit content.
 # Member engagement
 ## Joining a PLN
-### [Initial Conversation Template: How to decide if a PLN is a good option for your institution](https://docs.google.com/document/d/1VraQuEoGRezYvuGlQAKqpTLgKqmIVRDwGxTJzeiMUxs/edit)
-A set of questions to ask when trying to determine if a new PLN is a good fit for your institution. These questions are written from the member’s perspective, rather than the PLN, but cover information for both parties to gather before the initial conversation.
+### [Initial Conversation Template](https://docs.google.com/document/d/1VraQuEoGRezYvuGlQAKqpTLgKqmIVRDwGxTJzeiMUxs/edit)
+A set of questions to ask when trying to determine if a particular PLN is a good fit for an institution's digital preservation eneds. These questions are written from the perspective of the member, rather than the PLN, but cover information for both parties to gather before the initial conversation.
 ### [New member packet](https://docs.google.com/document/d/1-WcNzkSiSfhksI2oOga7ld-Z17ND_p8EaheBY8DkBKg/edit)
 A guide for new members to onboard to the PLN, with an overview of the network’s technical and community infrastructure.
 ### [Membership agreement](https://docs.google.com/document/d/1OfBxY5BfFtukx-M_wRB_1KDmUlM6eIFEvueFGBfWrcU/edit)
