@@ -25,3 +25,5 @@ Welcome to the **LOCKSS Community Wiki**! This collaborative resource complement
 ## General Information
 
 *   [[Glossary|Glossary]]
+
+*   [[PLN Templates|PLN Templates]]
