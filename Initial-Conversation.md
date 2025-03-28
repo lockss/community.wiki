@@ -26,7 +26,7 @@ What kind of content do you currently or want to preserve? What format is that d
 Is there PII? And if so, is that okay to have at other institutions or outside of the country?
 
 How much material is there currently and projected?
-### Institutional Infrastructure
-How much capacity do you have? Technical? Service?
+### Workflow
+How much capacity do you have for digital preservation currently? Technically? From a service perspective?
 
 What tools do you currently use to manage digital assets? What are their export capabilities? How much staff expertise do you have for format conversions?
