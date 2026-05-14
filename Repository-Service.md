@@ -8,7 +8,7 @@ The term `payload` always refers to the content exclusive of any HTTP headers (i
 
 The repository comprises an artifact index, which stores identifying information and provides lookup and search, and a datastore.  The index is currently implemented in Solr and the datastore is a collection of large WARC files each containing multiple artifact data.  HTTP response artifacts are stored as WARC response records; plain file artifacts are stored as WARC resource records.
 
-The [[artifact|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#artifact]] object returned by various endpoints reflects information in the index: the identifying tuple (below), a unique artifact `uuid` which can be used to retrieve the content and perform other operations on the artifact, and some metadata.  (Strictly speaking, the `artifact` object represents only information in the index, but we also use the term loosely to include the content which is stored in the datastore.)
+The [[artifact|https://assets.lockss.org/api/lockss-repository-service.html#artifact]] object returned by various endpoints reflects information in the index: the identifying tuple (below), a unique artifact `uuid` which can be used to retrieve the content and perform other operations on the artifact, and some metadata.  (Strictly speaking, the `artifact` object represents only information in the index, but we also use the term loosely to include the content which is stored in the datastore.)
 
 Artifacts are identified by a tuple: (`namespace`, `AUID`, `URI`, `version`).  See the [[Glossary]].
 * `namespace` can (and should) be omitted in most circumstances.  It defaults to "lockss".
@@ -38,11 +38,11 @@ The same lookup/search endpoints are used to find a single artifact, by fully-sp
 
 ### REST endpoints
 
-The repository [[API doc|https://lockss.readthedocs.io/en/latest/dev/apis/laaws-repository-service.html]] generated from the [[API specification|https://raw.githubusercontent.com/lockss/laaws-repository-service/develop/src/main/resources/swagger/swagger.yaml]] omits many details and descriptions that are needed to use the interface.  The descriptions below are intended to fill in the gaps.
+The repository [[API doc|https://assets.lockss.org/api/lockss-repository-service.html]] generated from the [[API specification|https://raw.githubusercontent.com/lockss/laaws-repository-service/develop/src/main/resources/swagger/swagger.yaml]] omits many details and descriptions that are needed to use the interface.  The descriptions below are intended to fill in the gaps.
 
 Endpoints that return lists or collections of objects (Namespaces, AUIDs, Artifacts) may return a page of data containing partial results, see [[REST-APIs]].
 
-##### [[POST /artifacts|https://lockss.readthedocs.io/en/latest/dev/apis/laaws-repository-service.html#createArtifact]]
+##### [[POST /artifacts|https://assets.lockss.org/api/lockss-repository-service.html#createArtifact]]
 adds an artifact to the repository.  The request body is multipart/form-data containing the following parts:
 * artifactProps - a Json map containing:
   * namespace - optional
@@ -52,9 +52,9 @@ adds an artifact to the repository.  The request body is multipart/form-data con
 * httpResponseHeader - optional, the header part of an HTTP response (status line and response headers) iff this artifact represents an HTTP response, otherwise omitted.  Note: the presence or absence of this part determines whether a response artifact or a resource artifact will be created.
 * payload - the content bytes.
 
-If successful an [[Artifact|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#artifact]] is returned in the response.  That artifact's UUID may be used to commit, read or delete the artifact.  If not committed within 4 hours the artifact will be deleted.
+If successful an [[Artifact|https://assets.lockss.org/api/lockss-repository-service.html#artifact]] is returned in the response.  That artifact's UUID may be used to commit, read or delete the artifact.  If not committed within 4 hours the artifact will be deleted.
 
-##### [[POST /archives|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#addArtifacts]]
+##### [[POST /archives|https://assets.lockss.org/api/lockss-repository-service.html#addArtifacts]]
 Imports artifacts from an archive, currently only WARC archives are supported.  
 
 These optional query args are supported:
@@ -66,14 +66,14 @@ The request body is multipart/form-data containing the following parts:
 * auid
 * archive - the WARC file
 
-An artifact will be stored for each response or resource record in the WARC.  If excludeStatusPattern is supplied, response records with a matching HTTP status code will not be stored.  By default, if an artifact with the same namespace/auid/URI already exists in the repository, a new artifact will not be stored if its content would be identical to the (latest) already existing version.  Set storeDuplicate=true to suppress the duplicate check.  The response is a sequence of [[ImportStatus|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#importStatus]] objects describing each artifact added to the repository.
+An artifact will be stored for each response or resource record in the WARC.  If excludeStatusPattern is supplied, response records with a matching HTTP status code will not be stored.  By default, if an artifact with the same namespace/auid/URI already exists in the repository, a new artifact will not be stored if its content would be identical to the (latest) already existing version.  Set storeDuplicate=true to suppress the duplicate check.  The response is a sequence of [[ImportStatus|https://assets.lockss.org/api/lockss-repository-service.html#importStatus]] objects describing each artifact added to the repository.
 
-##### [[PUT /artifacts/{artifactUuid}|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#updateArtifact]]
+##### [[PUT /artifacts/{artifactUuid}|https://assets.lockss.org/api/lockss-repository-service.html#updateArtifact]]
 commits a just-added artifact.  Artifacts must be committed in order to become permanent.
 * artifactUuid - the UUID of the artifact returned by the add request.
 * committed = "true" to commit the artifact.
 
-##### [[GET /aus/{auid}/artifacts|https://lockss.readthedocs.io/en/latest/dev/apis/laaws-repository-service.html#getArtifacts]]
+##### [[GET /aus/{auid}/artifacts|https://assets.lockss.org/api/lockss-repository-service.html#getArtifacts]]
 looks up artifacts in a single AU and returns a paged list of all those that match all of the supplied criteria.  The normal way to look up a single artifact by name is to supply just an AUID and URI, and allow version to default to 'LATEST'.  This (along with the default namespace) uniquely identifies an artifact; it will return an array containing zero (if not found) or one artifact.  
 * auid - required.
 * namespace - optional, default "lockss".
@@ -83,25 +83,25 @@ looks up artifacts in a single AU and returns a paged list of all those that mat
 * includeUncommitted - optional, default false.  If true the result will include any matching uncommitted artifacts.
 * limit - optional, the maximum number of artifacts returned in a page.  If omitted, defaults to the configured global default (which defaults to 1000).
 * continuationToken - optional, the continuationToken returned from the previous request.  If supplied, any other artifact-specifying parameters will be ignored.
-##### [[GET /artifacts|https://lockss.readthedocs.io/en/latest/dev/apis/laaws-repository-service.html#getArtifactsFromAllAus]]
+##### [[GET /artifacts|https://assets.lockss.org/api/lockss-repository-service.html#getArtifactsFromAllAus]]
 looks up artifacts across AUs and returns those that match all of the supplied criteria.  The interpretation of the parameters is the same as the preceeding endpoint except:
 * version - optional, must be either `ALL` or `LATEST`, defaults to `ALL`.
-##### [[GET /artifacts/{artifactUuid}/response|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getArtifactDataByResponse]]
+##### [[GET /artifacts/{artifactUuid}/response|https://assets.lockss.org/api/lockss-repository-service.html#getArtifactDataByResponse]]
 retrieves an artifact's data as an HTTP response, with status line, headers and (optionally) body.  This HTTP response is the body of the REST response; it is incumbent upon the client to parse the response into headers and body.
 * artifactUuid - required.
 * includeContent - optional, determines whether the payload will be included in the response.  (Some processes need only the HTTP response headers; some don't know whether they need the content until after examining the response headers.  As the content may be arbitrarily large, including it when not needed may be inefficient.  Hence this enum:
   * ALWAYS (default) - include content (payload).
-  * NEVER - do not include the conent.
+  * NEVER - do not include the content.
   * IF_SMALL - include the payload if it's below a threshold size.  (Mitigates the cost of a second request in cases where including the payload is cheap.  Useful when it's not known whether the payload will be needed until the headers are examined.)
 
 The response will have Content-Type: application/http;msgtype=response.  Normally (for response artifacts) the body will be the HTTP response collected by the crawler (with some additional X-Lockss headers).  For resource artifacts, the header part will be synthesized with the Content-Type, Content-Length and X-LockssRepo-Artifact-Digest reflecting the artifact data, preceded by a 200 status line.  Depending on includeContent, the response body may be elided.
-##### [[GET /artifacts/{artifactUuid}/payload|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getArtifactDataByPayload]]
+##### [[GET /artifacts/{artifactUuid}/payload|https://assets.lockss.org/api/lockss-repository-service.html#getArtifactDataByPayload]]
 retrieves an artifact's raw data (payload) only.
 * artifactUuid - required.
 * includeContent - optional, as above (though of questionable utility here)
 
 The response body is the raw artifact content, with no headers.  The REST response headers Content-Type (if known), Content-Length and X-Lockss-Payload-Digest reflect the artifact content.
-##### (Deprecated) [[GET /artifacts/{artifactUuid}|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getArtifactDataByMultipart]]
+##### (Deprecated) [[GET /artifacts/{artifactUuid}|https://assets.lockss.org/api/lockss-repository-service.html#getArtifactDataByMultipart]]
 retrieves an artifact's data (HTTP response status and headers and optionally payload) as a multipart response.  This endpoint will be removed: efficiently handling large multipart responses in the client has proven difficult.
 * artifactUuid - required.
 * includeContent - optional, determines whether the payload part will be included in the response.  (Some processes need only the HTTP response headers; some don't know whether they need the content until after examining the response headers.  As the content may be arbitrarily large, including it when not needed may be inefficient.  Hence this enum:
@@ -121,33 +121,33 @@ The response is a multipart/form-data containing these parts:
   * contentDigest
 * httpResponseHeader - the header part of an HTTP response (status line and response headers) iff this artifact is an HTTP response, otherwise omitted.
 * payload - the actual data.
-##### [[DELETE /artifacts/{artifactUuid}|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#deleteArtifact]]
+##### [[DELETE /artifacts/{artifactUuid}|https://assets.lockss.org/api/lockss-repository-service.html#deleteArtifact]]
 deletes the artifact with the matching artifactUuid.  If the artifact hasn't been committed the space will be reclaimed; if it has been the space likely won't be reclaimed.
-##### [[GET /aus/{auid}/size|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getArtifactsSize]]
-returns an [[AuSize|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#auSize]] object with the total payload size of all artifacts in the AU and of all latest-version artifacts in the AU, and the disk space consumed by the AU.
-##### [[GET /aus|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getAus]]
+##### [[GET /aus/{auid}/size|https://assets.lockss.org/api/lockss-repository-service.html#getArtifactsSize]]
+returns an [[AuSize|https://assets.lockss.org/api/lockss-repository-service.html#auSize]] object with the total payload size of all artifacts in the AU and of all latest-version artifacts in the AU, and the disk space consumed by the AU.
+##### [[GET /aus|https://assets.lockss.org/api/lockss-repository-service.html#getAus]]
 returns a paged list of all AUIDs of artifacts in the repository.  Note that this isn't necessarily the same as the list of all AUs that have been configured in this LOCKSS node - it will not include configured AUs in which no content has been stored, and may include formerly- (or never-) configured AUs.
-##### [[POST /aus/{auid}/bulk|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#handleBulkAuOp]]
+##### [[POST /aus/{auid}/bulk|https://assets.lockss.org/api/lockss-repository-service.html#handleBulkAuOp]]
 starts or ends "bulk mode", which allows a batch of artifacts to be added at much greater speed by updating the index only once at the end of the batch.
 * auid - required.
 * namespace - optional, default "lockss".
 * op - either "start" or "finish"
-##### [[GET /namespaces|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getNamespaces]]
+##### [[GET /namespaces|https://assets.lockss.org/api/lockss-repository-service.html#getNamespaces]]
 returns a paged list of all the namespaces.
-##### [[GET /repoinfo|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getRepositoryInformation]]
-returns a [[RepositoryInfo|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#repositoryInfo]] containing characteristics and capacity of storage spaces, etc.
+##### [[GET /repoinfo|https://assets.lockss.org/api/lockss-repository-service.html#getRepositoryInformation]]
+returns a [[RepositoryInfo|https://assets.lockss.org/api/lockss-repository-service.html#repositoryInfo]] containing characteristics and capacity of storage spaces, etc.
 
 ### Replay engine support
 
 These endpoints are used to support replay engines; they're likely not of interest to most users.  The first two return CDX records containing a "filename" which is actually an encoded string describing a WARC record in a particular WARC file.  Supplying this "filename" to the third endpoint will return a WARC file containing the desired record.
 
-##### [[GET /wayback/cdx/owb/|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getCdxOwb]]
+##### [[GET /wayback/cdx/owb/|https://assets.lockss.org/api/lockss-repository-service.html#getCdxOwb]]
 looks up an artifact and returns a CDX record suitable for use by OpenWayback
 * namespace - required.
 * q - required, an OpenWayback query string.  Supported fields are url and type (urlquery/prefixquery).
 * count - optional, maximum number of results returned in a page.
 * start_page - optional, page number of results to return (1-based).
-##### [[`GET /wayback/cdx/pywb/|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getCdxPywb]]
+##### [[`GET /wayback/cdx/pywb/|https://assets.lockss.org/api/lockss-repository-service.html#getCdxPywb]]
 looks up an artifact and returns a CDX record suitable for use by PyWb.
 * namespace - required.
 * uri - required.
@@ -157,7 +157,7 @@ looks up an artifact and returns a CDX record suitable for use by PyWb.
 * sort - NYI.
 * fl - NYI.
 * limit - NYI.
-##### [[GET /wayback/warcs/{fileName}|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#getWarcArchive]]
+##### [[GET /wayback/warcs/{fileName}|https://assets.lockss.org/api/lockss-repository-service.html#getWarcArchive]]
 retrieves a synthetic WARC file containing the requested record.
 * filename - required, should be the "filename" from (one of) the CDX record(s) returned from one of the two previous endpoints.
 
