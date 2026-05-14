@@ -14,7 +14,7 @@ Our Java client libraries (`RestLockssRepository`, `RestConfigClient`, etc.) hid
 
 ### API Status
 
-All the services support `GET /apiStatus`, which returns an [[ApiStatus|https://docs.lockss.org/en/latest/dev/apis/laaws-repository-service.html#apiStatus]] object containing at least the API version and a `ready` boolean.  Clients should not make other calls to the service unitl `ready` is true.
+All the services support `GET /apiStatus`, which returns an [[ApiStatus|https://assets.lockss.org/api/lockss-repository-service.html#apiStatus]] object containing at least the API version and a `ready` boolean.  Clients should not make other calls to the service unitl `ready` is true.
 
 ### [[Repository Service]]
 ### Configuration Service
