@@ -1,6 +1,6 @@
 **Summary:** This document describes replacing OpenJDK java 8 runtime with Temurin java 8 runtime on RHEL8 and RHEL9 linux variants.
 
-### The Preupgrade process
+### OpenJDK Replacement Process
 
 1. Install Temurin Yum Repo
 
@@ -13,4 +13,9 @@ enabled=1
 gpgcheck=1
 gpgkey=https://packages.adoptium.net/artifactory/api/gpg/key/public
 EOF
+```
+2. Stop LOCKSS
+
+```
+systemctl stop lockss
 ```
