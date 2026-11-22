@@ -1,4 +1,4 @@
-**Summary:** This document describes replacing OpenJDK java 8 runtime with Temurin java 8 runtime on RHEL8 and RHEL9 linux variants.
+**Summary:** This document describes replacing OpenJDK java 8 runtime with Temurin java 8 runtime on LOCKSS 1.0 servers running RHEL8 and RHEL9 linux variants.
 
 ### OpenJDK Replacement Process
 
@@ -19,3 +19,11 @@ EOF
 ```
 systemctl stop lockss
 ```
+
+3. Install Temurin Java 8 runtime
+
+```
+dnf install temurin-8-jre
+```
+
+4. Switch
