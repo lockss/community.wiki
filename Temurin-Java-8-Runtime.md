@@ -26,4 +26,27 @@ systemctl stop lockss
 dnf install temurin-8-jre
 ```
 
-4. Switch
+4. Switch Java Configuration
+
+```
+# Check that current java is OpenJDK Java 8 runtime
+java -version
+
+# Change java to Temurin Java 8 runtime
+alternatives --config java
+
+# Check that current java is Temurin Java 8 runtime
+java -version
+```
+
+5. Start LOCKSS
+
+```
+systemctl start lockss
+```
+
+6. Remove OpenJDK Java 8 runtime
+
+```
+dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
+```
