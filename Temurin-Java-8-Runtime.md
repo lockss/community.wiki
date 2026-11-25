@@ -37,6 +37,9 @@ alternatives --config java
 
 # Check that current java is Temurin Java 8 runtime
 java -version
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
 ```
 
 5. Start LOCKSS
