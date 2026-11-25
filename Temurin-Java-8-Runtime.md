@@ -23,7 +23,7 @@ systemctl stop lockss
 3. Install Temurin Java 8 runtime
 
 ```
-dnf install temurin-8-jre
+dnf install temurin-8-jre-headless
 ```
 
 4. Switch Java Configuration
