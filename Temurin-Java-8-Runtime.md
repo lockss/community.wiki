@@ -14,7 +14,13 @@ Sample output for OpenJDK Java 8 runtime:
 > OpenJDK 64-Bit Server VM (build 25.514-b01, mixed mode)
 
 
-2. Install Temurin Yum Repo
+2. Install Temurin Repository GPG Key
+
+```
+sudo curl -fsSL https://packages.adoptium.net/artifactory/api/gpg/key/public -o /etc/pki/rpm-gpg/RPM-GPG-KEY-adoptium
+```
+
+3. Install Temurin Yum Repository File
 
 ```
 sudo cat <<EOF > /etc/yum.repos.d/adoptium.repo
@@ -23,22 +29,22 @@ name=Adoptium
 baseurl=https://packages.adoptium.net/artifactory/rpm/rhel/\$releasever/\$basearch
 enabled=1
 gpgcheck=1
-gpgkey=https://packages.adoptium.net/artifactory/api/gpg/key/public
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-adoptium
 EOF
 ```
-3. Stop LOCKSS
+4. Stop LOCKSS
 
 ```
 systemctl stop lockss
 ```
 
-4. Install Temurin Java 8 runtime
+5. Install Temurin Java 8 runtime
 
 ```
 dnf install temurin-8-jre-headless
 ```
 
-5. Switch Java Configuration
+6. Switch Java Configuration
 
 ```
 # Check that current java is OpenJDK Java 8 runtime
@@ -54,13 +60,13 @@ OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
 OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
 ```
 
-6. Start LOCKSS
+7. Start LOCKSS
 
 ```
 systemctl start lockss
 ```
 
-7. Remove OpenJDK Java 8 runtime
+8. Remove OpenJDK Java 8 runtime
 
 ```
 dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
