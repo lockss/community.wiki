@@ -35,39 +35,51 @@ EOF
 4. Stop LOCKSS
 
 ```
-systemctl stop lockss
+sudo systemctl stop lockss
 ```
 
 5. Install Temurin Java 8 runtime
 
 ```
-dnf install temurin-8-jre-headless
+sudo dnf install temurin-8-jre-headless
 ```
 
 6. Switch Java Configuration
 
 ```
-# Check that current java is OpenJDK Java 8 runtime
-java -version
-
 # Change java to Temurin Java 8 runtime
-alternatives --config java
+sudo alternatives --config java
 
-# Check that current java is Temurin Java 8 runtime
+
+There are 2 programs which provide 'java'.
+
+  Selection    Command
+-----------------------------------------------
+ + 1           java-1.8.0-openjdk.aarch64 (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.514.b01-1.2.el9.aarch64/jre/bin/java)
+*  2           /usr/lib/jvm/java-8-temurin-jre-headless/bin/java
+
+Enter to keep the current selection[+], or type selection number: 2
+```
+
+7. Check Java Version again
+
+```
 java -version
-openjdk version "1.8.0_514"
-OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
-OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
 ```
+Sample output for Temurin OpenJDK Java 8 runtime:
 
-7. Start LOCKSS
+>openjdk version "1.8.0_514"\
+>OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)\
+>OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)\
 
-```
-systemctl start lockss
-```
-
-8. Remove OpenJDK Java 8 runtime
+8. Start LOCKSS
 
 ```
-dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
+sudo systemctl start lockss
+```
+
+9. Remove OpenJDK Java 8 runtime
+
+```
+sudo dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
 ```
