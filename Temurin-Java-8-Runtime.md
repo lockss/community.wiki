@@ -7,11 +7,17 @@
 ```
 java -version
 ```
-Sample output for OpenJDK Java 8 runtime:
 
-> openjdk version "1.8.0_514"\
-> OpenJDK Runtime Environment (build 1.8.0_514-b01)\
-> OpenJDK 64-Bit Server VM (build 25.514-b01, mixed mode)
+<details>
+  <summary>Click to view sample output from "java -version" showing active OpenJDK 8 java</summary>
+
+```
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (build 25.514-b01, mixed mode)
+```
+
+</details>
 
 
 2. Install Temurin Repository GPG Key
@@ -47,10 +53,14 @@ sudo dnf install temurin-8-jre-headless
 6. Switch Java Configuration
 
 ```
-# Change java to Temurin Java 8 runtime
 sudo alternatives --config java
+```
+This command will show at least two java 8 distributions, change the active distribution to Temurin by entering the selection number (probably  "2") next to the Temurin distribution.
 
+<details>
+  <summary>Click to view sample output from "alternatives --config java" </summary>
 
+```
 There are 2 programs which provide 'java'.
 
   Selection    Command
@@ -60,6 +70,7 @@ There are 2 programs which provide 'java'.
 
 Enter to keep the current selection[+], or type selection number: 2
 ```
+</details>
 
 7. Check Java Version again
 
@@ -70,7 +81,7 @@ Sample output for Temurin OpenJDK Java 8 runtime:
 
 >openjdk version "1.8.0_514"\
 >OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)\
->OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)\
+>OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
 
 8. Start LOCKSS
 
