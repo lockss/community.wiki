@@ -26,7 +26,8 @@ OpenJDK 64-Bit Server VM (build 25.514-b01, mixed mode)
 ```
 sudo curl -fsSL https://packages.adoptium.net/artifactory/api/gpg/key/public -o /etc/pki/rpm-gpg/RPM-GPG-KEY-adoptium
 ```
-
+<br>
+<br>
 
 3. Install Temurin Yum Repository File
 
@@ -40,17 +41,24 @@ gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-adoptium
 EOF
 ```
+<br>
+<br>
+
 4. Stop LOCKSS
 
 ```
 sudo systemctl stop lockss
 ```
+<br>
+<br>
 
 5. Install Temurin Java 8 runtime
 
 ```
 sudo dnf install temurin-8-jre-headless
 ```
+<br>
+<br>
 
 6. Switch Java Configuration
 
@@ -73,26 +81,39 @@ There are 2 programs which provide 'java'.
 Enter to keep the current selection[+], or type selection number: 2
 ```
 </details>
+<br>
+<br>
 
 7. Check Java Version again
 
 ```
 java -version
 ```
-Sample output for Temurin OpenJDK Java 8 runtime:
+<details>
+  <summary>Click to view sample output from "java -version" showing active Temurin 8 java</summary>
 
->openjdk version "1.8.0_514"\
->OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)\
->OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
+```
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
+```
+</details>
+<br>
+<br>
 
 8. Start LOCKSS
 
 ```
 sudo systemctl start lockss
 ```
+<br>
+<br>
 
-9. Remove OpenJDK Java 8 runtime
+9. Remove OpenJDK Java 8 runtime (optional)
 
 ```
 sudo dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
 ```
+
+>[!Note]
+>A large number of dependent packages will also be removed when OpenJDK is removed.
