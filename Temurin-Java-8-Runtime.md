@@ -18,13 +18,15 @@ OpenJDK 64-Bit Server VM (build 25.514-b01, mixed mode)
 ```
 
 </details>
-
+<br>
+<br>
 
 2. Install Temurin Repository GPG Key
 
 ```
 sudo curl -fsSL https://packages.adoptium.net/artifactory/api/gpg/key/public -o /etc/pki/rpm-gpg/RPM-GPG-KEY-adoptium
 ```
+
 
 3. Install Temurin Yum Repository File
 
