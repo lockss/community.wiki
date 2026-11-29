@@ -109,11 +109,25 @@ sudo systemctl start lockss
 <br>
 <br>
 
-9. Remove OpenJDK Java 8 runtime (optional)
+### OpenJDK Removal Process (optional)
+
+Removing OpenJDK Java 8 runtime is not required.  The removal process will potentially uninstall a large number of dependencies and possibly break the /usr/bin/java link.
+
+1. Remove OpenJDK Java 8 runtime
 
 ```
 sudo dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
 ```
+<br>
+<br>
 
->[!Note]
->A large number of dependent packages will also be removed when OpenJDK is removed.
+2. Test Java
+
+```
+java -version
+```
+
+If the result is "java: command not found" then the /usr/bin/java link is missing.  Repair this with:
+```
+sudo alternatives --auto java
+```
