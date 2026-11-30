@@ -127,7 +127,23 @@ sudo dnf remove java-1.8.0-openjdk java-1.8.0-openjdk-headless
 java -version
 ```
 
-If the result is "java: command not found" then the /usr/bin/java link is missing.  Repair this with:
+If the result is "java: command not found" then the /usr/bin/java link is missing.  Repair the missing link by running this again:
+
 ```
-sudo alternatives --auto java
+sudo alternatives --config java
 ```
+This command will show the Temurin java 8 distribution as selection 1, just hit enter.  This will create the missing /usr/bin/java link.
+
+<details>
+  <summary>Click to view sample output from "alternatives --config java" </summary>
+
+```
+There is 1 program that provides 'java'.
+
+  Selection    Command
+-----------------------------------------------
+*+ 1           /usr/lib/jvm/java-8-temurin-jre-headless/bin/java
+
+Enter to keep the current selection[+], or type selection number:
+```
+</details>
